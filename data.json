@@ -1,0 +1,78 @@
+{
+ "generiert": "2026-12-04T22:56:54.550Z",
+ "tiktok": "",
+ "tiktokName": "",
+ "folge": 1,
+ "dorfname": "",
+ "lager": false,
+ "haeuser": false,
+ "flussname": "",
+ "bewohner": 0,
+ "siedlungen": 0,
+ "zeitalter": "Steinzeit",
+ "zeitalterNr": 1,
+ "zeitalterGesamt": 14,
+ "staffel": {
+  "nr": 1,
+  "name": "Ankunft",
+  "hint": "Was ist neu in diesem Zeitalter? Abstimmung: Was bauen wir zuerst?",
+  "plan": 6,
+  "min": 5,
+  "max": 8
+ },
+ "fortschritt": 0,
+ "naechstesZeitalter": "Kupfersteinzeit",
+ "gebaut": [],
+ "offen": [
+  "Getreidefeld",
+  "Viehgehege",
+  "Ahnenplatz",
+  "Fischplatz",
+  "Holzplatz",
+  "Webhütte",
+  "Holzkastenbrunnen",
+  "Feuersteinbergwerk"
+ ],
+ "sterne": {
+  "stars": 0,
+  "max": 0,
+  "episodes": 0
+ },
+ "weltwunder": [],
+ "likeZiele": {
+  "need2": null,
+  "need3": null
+ },
+ "abstimmung": {
+  "intro": "Unsere Welt ist noch leer. Wo sollen die ersten Menschen ihr Lager aufschlagen?",
+  "question": "Wo gründen wir unser Dorf?",
+  "options": [
+   {
+    "key": "A",
+    "label": "Am Fluss"
+   },
+   {
+    "key": "B",
+    "label": "Auf dem Hügel"
+   }
+  ],
+  "vorschlag": false
+ },
+ "chronik": [],
+ "register": [],
+ "aufrufe": [],
+ "zeitalterBeiAnkunft": {
+  "1": "Steinzeit"
+ },
+ "zeitalterBild": "bilder/zeitalter_01.jpg",
+ "ui": {
+  "erzaehler": "bilder/ui/erzaehler.webp",
+  "karte": "bilder/ui/karte.webp",
+  "schild": "bilder/ui/schild.webp",
+  "stern_leer": "bilder/ui/stern_leer.webp",
+  "stern_voll": "bilder/ui/stern_voll.webp",
+  "tafel": "bilder/ui/tafel.webp"
+ },
+ "logo": "bilder/logo.jpg",
+ "hintergrund": "bilder/holz.jpg"
+}

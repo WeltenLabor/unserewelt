@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeltenLabor – Dorfseite</title>
+<meta name="description" content="WeltenLabor: Eine Community baut gemeinsam eine Welt. Bewohner-Register, Fortschritt und Dorfchronik.">
+<style>
+  :root { --navy: #16263d; --navy2: #0f1b2c; --teal: #8fd3cf; --gold: #e6c25a; --text: #eef3f7; --muted: #a9b8c6; --card: #1c2f48; --line: rgba(255,255,255,.1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: linear-gradient(180deg, #1f3550, #0c1522 60%); color: var(--text); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; min-height: 100vh; }
+  main { max-width: 640px; margin: 0 auto; padding: 22px 16px 60px; }
+  header { text-align: center; padding: 18px 0 8px; }
+  .brand { letter-spacing: 7px; font-weight: 800; font-size: 26px; }
+  .tag { color: var(--teal); letter-spacing: 2px; font-size: 13px; margin-top: 4px; text-transform: uppercase; }
+  .dorf { font-size: 30px; font-weight: 900; margin: 18px 0 2px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 8px; text-align: center; }
+  .stat b { display: block; font-size: 24px; } .stat span { color: var(--muted); font-size: 12px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin: 14px 0; }
+  h2 { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin: 0 0 12px; }
+  #sec-zeitalter { padding: 0; overflow: hidden; }
+  .zbild { position: relative; aspect-ratio: 1 / 1; max-height: 520px; width: 100%; background: #0f1b2c center / cover no-repeat; }
+  .zbild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,21,34,0) 55%, rgba(12,21,34,.92)); }
+  .zbild .ztxt { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; }
+  .zbild h2 { margin: 0 0 4px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  .zbild .zname { font-size: 34px; font-weight: 900; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+  .zbild .zsub { color: #dfe8f0; font-size: 14px; margin-top: 4px; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+  .zinfo { padding: 14px 18px 18px; }
+  .zinfo:empty { display: none; }
+  .bar { height: 14px; background: rgba(255,255,255,.1); border-radius: 8px; overflow: hidden; margin: 10px 0 6px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #d9a93a, #f0cf62); }
+  .muted { color: var(--muted); font-size: 14px; }
+  .opt { display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,.06); border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-weight: 700; }
+  .opt b { background: var(--gold); color: #2a1f08; border-radius: 8px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .cta { display: block; text-align: center; background: var(--gold); color: #2a1f08; font-weight: 800; padding: 12px; border-radius: 12px; text-decoration: none; margin-top: 12px; }
+  input[type=search] { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #0f1b2c; color: var(--text); }
+  .hits { margin-top: 10px; }
+  .hit { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.05); margin: 6px 0; cursor: pointer; }
+  .hit:hover { background: rgba(255,255,255,.1); }
+  canvas { width: 100%; border-radius: 14px; margin-top: 12px; display: block; }
+  .btns { display: flex; gap: 8px; margin-top: 10px; }
+  .btns button { flex: 1; font: inherit; font-weight: 700; padding: 11px; border-radius: 12px; border: 0; cursor: pointer; background: var(--teal); color: #0c2a2c; }
+  .btns button.alt { background: rgba(255,255,255,.12); color: var(--text); }
+  ol.chronik { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+  ol.chronik li { position: relative; padding: 0 0 14px 16px; }
+  ol.chronik li::before { content: ""; position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+  ol.chronik small { color: var(--muted); display: block; }
+  /* ---- Gestaltung mit Bildern (nur wenn die Bilder da sind) ---- */
+  body.holz { background: #120c08; }
+  body.holz::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,8,6,.35), rgba(10,8,6,.7)), var(--holz) center / cover no-repeat; }
+  body.holz section, body.holz .stat { background: rgba(16,20,28,.8); border-color: rgba(255,230,190,.12); backdrop-filter: blur(3px); }
+  .logo { display: block; width: 132px; height: 132px; margin: 0 auto 6px; border-radius: 50%; box-shadow: 0 6px 30px rgba(0,0,0,.6), 0 0 22px rgba(80,200,255,.25); }
+  body.mitlogo .brand { display: none; }
+  .dorf.schild { background: var(--schild) center / contain no-repeat; aspect-ratio: 900 / 380; max-width: 420px; margin: 14px auto 0;
+    display: flex; align-items: center; justify-content: center; padding: 0 17% 2.2% 13%; color: #3b2612; font-size: 28px; white-space: nowrap; overflow: hidden; text-shadow: 0 1px 0 rgba(255,240,210,.5); }
+  .opt.tafel { background: var(--tafel) center / 100% 100% no-repeat; aspect-ratio: 900 / 273; padding: 0 9% 0 25%; margin: 6px 0; border-radius: 0; position: relative;
+    color: #fff4e0; text-shadow: 0 1px 3px rgba(0,0,0,.8); font-size: 17px; gap: 6%; }
+  .opt.tafel b { position: absolute; left: 14.44%; top: 45.05%; transform: translate(-50%, -50%); background: none; color: #4a3520; font-size: 22px; line-height: 1; width: 12.4%; height: auto; aspect-ratio: 1; display: grid; place-items: center; padding: 0; margin: 0; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+  .stern { width: 1.25em; height: 1.25em; vertical-align: -0.28em; margin: 0 1px; }
+  .sterne-gross .stern { width: 38px; height: 38px; }
+  section.pergament { position: relative; background: none !important; backdrop-filter: none !important; border: 34px solid transparent; border-image: var(--karte) 95 fill / 34px stretch;
+    padding: 6px 24px 12px 16px; color: #3b2612; margin-top: 120px; }
+  section.pergament h2 { color: #7a5226; }
+  section.pergament ol.chronik { border-left-color: rgba(90,60,30,.3); }
+  section.pergament ol.chronik li::before { background: #a8741a; }
+  section.pergament ol.chronik small, section.pergament .muted { color: #6b4a2a; }
+  .erzaehler { position: absolute; left: 50%; transform: translateX(-50%); top: -168px; width: 210px; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(0,0,0,.6)); }
+  section.pergament h2 { margin-top: 28px; text-align: center; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 26px; line-height: 1.6; }
+  footer a { color: var(--teal); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="logo" id="logo" alt="WeltenLabor" hidden>
+    <div class="brand">WELTENLABOR</div>
+    <div class="tag">Ihr entscheidet. Wir simulieren.</div>
+    <div class="dorf" id="dorf">…</div>
+    <div class="muted" id="stand"></div>
+  </header>
+  <div class="stats" id="stats"></div>
+
+  <section id="sec-zeitalter"><div id="zeitalter"></div></section>
+  <section id="sec-bau"><h2>Eure Likes</h2><div id="bau"></div></section>
+  <section id="sec-vote"><h2>Offene Abstimmung</h2><div id="vote"></div></section>
+  <section id="sec-gesucht"><h2>Gesucht: neue Berufe</h2><div id="gesucht"></div></section>
+
+  <section>
+    <h2>Bewohner-Register</h2>
+    <input type="search" id="q" placeholder="Deinen TikTok-Namen suchen, z. B. @name" autocomplete="off">
+    <div class="hits" id="hits"></div>
+    <div id="ausweis" hidden>
+      <canvas id="cv" width="1080" height="1350"></canvas>
+      <div class="btns"><button id="dl">Ausweis speichern</button><button id="share" class="alt">Teilen</button></div>
+    </div>
+  </section>
+
+  <section id="sec-chronik"><img class="erzaehler" id="erzaehler" alt="" hidden><h2>Dorfchronik</h2><ol class="chronik" id="chronik"></ol></section>
+
+  <footer>
+    <div id="tiktok"></div>
+    Stand: <span id="gen"></span><br>
+    Im Register stehen die Namen neuer Follower, die im Video begrüßt wurden. Wer nicht im Register stehen möchte, schreibt uns auf TikTok – wir entfernen den Namen.
+  </footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = n => Number(n).toLocaleString('de-DE');
+let D;
+
+(async () => {
+  D = await (await fetch('data.json', { cache: 'no-store' })).json();
+  // Gestaltung: Bilder nur verwenden, wenn sie mitgeliefert wurden
+  const U = D.ui || {}, B = document.body.style;
+  if (D.hintergrund) { B.setProperty('--holz', `url('${D.hintergrund}')`); document.body.classList.add('holz'); }
+  if (D.logo) { $('logo').src = D.logo; $('logo').hidden = false; document.body.classList.add('mitlogo'); }
+  for (const k of ['schild', 'tafel', 'karte']) if (U[k]) B.setProperty('--' + k, `url('${U[k]}')`);
+  if (U.schild) $('dorf').classList.add('schild');
+  if (U.karte) $('sec-chronik').classList.add('pergament');
+  if (U.erzaehler && U.karte) { $('erzaehler').src = U.erzaehler; $('erzaehler').hidden = false; }
+  $('dorf').textContent = D.dorfname || (D.haeuser ? 'Unser Dorf' : D.lager ? 'Unser erstes Lager' : 'Unsere Welt');
+  if (U.schild) { const el = $('dorf'); let f = 28; requestAnimationFrame(() => { while (el.scrollWidth > el.clientWidth && f > 14) el.style.fontSize = (--f) + 'px'; }); }   // Name passt auf das Schild
+  const SI = D.siedlungen || 0, siWort = SI === 1 ? 'Siedlung' : 'Siedlungen';
+  // So heißt unsere Welt: Zeitalter · Bewohner · Siedlungen (keine Folgen, keine Siedlungsstufen)
+  $('stand').textContent = [D.zeitalter, `${fmt(D.bewohner)} Bewohner`, SI ? `${fmt(SI)} ${siWort}` : ''].filter(Boolean).join(' · ');
+  const sternBild = voll => `<img class="stern" src="${voll ? U.stern_voll : U.stern_leer}" alt="${voll ? '★' : '☆'}">`;
+  const sterne = (n, max = 3) => U.stern_voll && U.stern_leer ? Array.from({ length: max }, (_, i) => sternBild(i < n)).join('') : '★'.repeat(n) + '☆'.repeat(max - n);
+  const st = n => sterne(n);
+  const sf = D.staffel ? `${Math.round((D.fortschritt || 0) * 100)} %` : '–';
+  $('stats').innerHTML = [[fmt(D.bewohner), 'Bewohner'], [SI ? fmt(SI) : '–', siWort], [sf, `auf dem Weg zur ${esc(D.naechstesZeitalter || '')}`]].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+  // Zeitalter: nur das Bild der Epoche mit Namen – welche Gebäude möglich sind und wie ein Zeitalter endet, bleibt eine Überraschung
+  $('zeitalter').innerHTML = `<div class="zbild"${D.zeitalterBild ? ` style="background-image:url('${esc(D.zeitalterBild)}')"` : ''}><div class="ztxt">
+      <h2>Zeitalter ${D.zeitalterNr} von ${D.zeitalterGesamt}</h2><div class="zname">${esc(D.zeitalter)}</div>
+      ${D.gebaut.length ? `<div class="zsub">Gebaut: ${D.gebaut.map(k => `${esc(k.name)} ${st(k.sterne)}`).join(' · ')}</div>` : ''}</div></div>
+    <div class="zinfo">${D.weltwunder?.length ? `<b>Weltwunder:</b> ${D.weltwunder.map(w => `${esc(w.name)} der ${esc(w.zeitalter)} (${esc(w.stufe)})`).join(' · ')}` : ''}</div>`;
+  const z = D.likeZiele;
+  // Sterne des Zeitalters erst zeigen, wenn es eine Wertung gibt (am Anfang stünde sonst „0 von 0“)
+  $('bau').innerHTML = `${D.sterne.max ? `<div style="font-size:20px;font-weight:800">Sterne dieses Zeitalters</div><div class="sterne-gross" style="margin:6px 0 8px">${sterne(D.sterne.stars, D.sterne.max)}</div>` : ''}
+    <div class="muted">${z?.need3 ? `Neuestes Video: ab <b>${fmt(z.need3)} Likes</b> wird das nächste Gebäude ${sterne(3)} prächtig, ab ${fmt(z.need2)} Likes ${sterne(2)} solide, darunter ${sterne(1)} schlicht.`
+      : `Je mehr Likes das neueste Video bekommt, desto prächtiger wird das nächste Gebäude: ${sterne(1)} schlicht, ${sterne(2)} solide, ${sterne(3)} prächtig.`} Gebaut wird trotzdem immer. Im Finale jedes Zeitalters entsteht ein Weltwunder – je mehr Sterne, desto prächtiger.</div>`;
+  if (D.abstimmung) $('vote').innerHTML = `${D.abstimmung.intro ? `<p class="muted" style="margin-top:0">${esc(D.abstimmung.intro)}</p>` : ''}<div style="font-size:19px;font-weight:800">${esc(D.abstimmung.question)}</div>
+    ${D.abstimmung.vorschlag ? `<div class="opt"><b>💬</b>Schreib deinen Namensvorschlag unter das neueste Video.</div>
+      <div class="opt"><b>♥</b>Der Vorschlag mit den meisten Likes gewinnt.</div><div class="opt"><b>★</b>Wer ihn erfunden hat, kommt für immer in die Chronik.</div>`
+      : D.abstimmung.options.map(o => `<div class="opt${U.tafel ? ' tafel' : ''}"><b>${esc(o.key)}</b>${esc(o.label)}</div>`).join('')}
+    ${D.tiktok ? `<a class="cta" href="${esc(D.tiktok)}" target="_blank" rel="noopener">Auf TikTok abstimmen</a>` : (D.abstimmung.vorschlag ? '' : '<p class="muted">Schreib deine Antwort (A, B …) unter das neueste Video.</p>')}`;
+  else $('sec-vote').hidden = true;
+  if (D.aufrufe?.length) $('gesucht').innerHTML = D.aufrufe.map(a => `<div class="opt"><b>${a.icon}</b><span>${esc(a.beruf)} <span class="muted">· noch ${a.frei} ${a.frei === 1 ? 'Platz' : 'Plätze'}</span></span></div>`).join('')
+    + `<p class="muted">Du bist schon Bewohner? Schreib das Stichwort (z. B. <b>${esc(D.aufrufe[0].stichwort)}</b>) unter das neueste Video. Wählen kann jede*r, die/der noch Jäger &amp; Sammler ist – einmal, dann bleibt der Beruf und wächst mit den Zeitaltern mit. Melden sich mehr, als Plätze frei sind, hat Vorrang, wer am längsten bei uns lebt (niedrigste Bewohner-Nr.).</p>`;
+  else $('sec-gesucht').hidden = true;
+  $('chronik').innerHTML = D.chronik.slice().reverse().map(c => `<li><b>${esc(c.text || c.answer)}</b><small>${esc(c.question)} → ${esc(c.answer)}${c.by ? ` · erdacht von ${esc(c.by)}` : ''}</small></li>`).join('') || '<li class="muted">Noch keine Einträge.</li>';
+  $('gen').textContent = new Date(D.generiert).toLocaleString('de-DE');
+  if (D.tiktok) $('tiktok').innerHTML = `<a href="${esc(D.tiktok)}" target="_blank" rel="noopener">WeltenLabor auf TikTok</a><br>`;
+  const h = location.hash.slice(1); if (h) { $('q').value = decodeURIComponent(h); search(); }
+})();
+
+// ---------- Register ----------
+function search() {
+  const q = $('q').value.trim().toLowerCase().replace(/^@/, '');
+  if (q.length < 2) { $('hits').innerHTML = ''; return; }
+  const hits = D.register.filter(r => r.name.toLowerCase().replace(/^@/, '').includes(q)).slice(0, 8);
+  $('hits').innerHTML = hits.map((r, i) => `<div class="hit" data-i="${D.register.indexOf(r)}"><span>${r.icon} <b>${esc(r.name)}</b>${r.gruender ? ' <span style="color:#e6c25a">★ Gründer*in</span>' : ''}</span><span class="muted">${esc(r.roleName)} · Haus ${r.house}</span></div>`).join('')
+    || '<p class="muted">Kein Treffer. Neue Bewohner stehen hier nach ihrer Begrüßung im Video.</p>';
+  document.querySelectorAll('.hit').forEach(el => el.onclick = () => ausweis(D.register[+el.dataset.i]));
+  if (hits.length === 1) ausweis(hits[0]);
+}
+$('q').addEventListener('input', search);
+
+// ---------- Bewohner-Ausweis (Bild zum Teilen) ----------
+function wrap(x, text, cx, y, maxW, lh) {
+  const words = text.split(' '); let line = '', lines = [];
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+  lines.push(line); lines.forEach((l, i) => x.fillText(l, cx, y + i * lh)); return lines.length;
+}
+function ausweis(r) {
+  if (r.bild && r._img === undefined) {   // Porträt erst laden, dann zeichnen
+    const im = new Image(); im.onload = () => { r._img = im; ausweis(r); }; im.onerror = () => { r._img = null; ausweis(r); }; im.src = r.bild; return;
+  }
+  const img = r._img || null;
+  $('ausweis').hidden = false;
+  const c = $('cv'), x = c.getContext('2d'), W = 1080, H = 1350;
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2b4868'); g.addColorStop(1, '#0c1522'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // Pergament-Karte
+  x.fillStyle = '#efe3c8'; roundRect(x, 70, 170, W - 140, 1010, 40); x.fill();
+  x.strokeStyle = '#b08d4f'; x.lineWidth = 8; roundRect(x, 90, 190, W - 180, 970, 30); x.stroke();
+  x.textAlign = 'center'; x.fillStyle = '#ffffff'; x.font = '800 56px "Segoe UI", sans-serif'; x.fillText('W E L T E N L A B O R', W / 2, 110);
+  x.fillStyle = '#8fd3cf'; x.font = '600 30px "Segoe UI", sans-serif'; x.fillText('BEWOHNERAUSWEIS', W / 2, 150);
+  x.fillStyle = '#6b4a2a'; x.font = '700 40px "Segoe UI", sans-serif'; x.fillText(D.dorfname ? `Dorf ${D.dorfname}` : D.zeitalter, W / 2, 275);
+  // Symbol der Tätigkeit
+  const EMO = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
+  x.fillStyle = '#d9c08a'; x.beginPath(); x.arc(W / 2, 470, 150, 0, Math.PI * 2); x.fill();
+  if (img) { x.save(); x.beginPath(); x.arc(W / 2, 470, 146, 0, Math.PI * 2); x.clip(); x.drawImage(img, W / 2 - 175, 470 - 160, 350, 350); x.restore(); }
+  x.strokeStyle = '#8a6442'; x.lineWidth = 10; x.beginPath(); x.arc(W / 2, 470, 150, 0, Math.PI * 2); x.stroke();
+  if (img) {   // Berufssymbol als kleine Plakette
+    x.fillStyle = '#efe3c8'; x.beginPath(); x.arc(W / 2 + 118, 575, 50, 0, Math.PI * 2); x.fill(); x.lineWidth = 7; x.stroke();
+    x.font = '58px ' + EMO; x.fillText(r.icon, W / 2 + 118, 596);
+  } else { x.font = '170px ' + EMO; x.fillText(r.icon, W / 2, 530); }
+  x.fillStyle = '#2a1a0e'; x.font = '900 76px "Segoe UI", sans-serif'; wrap(x, r.name, W / 2, 735, W - 260, 80);
+  x.fillStyle = '#6b4a2a'; x.font = '700 50px "Segoe UI", sans-serif'; x.fillText(r.roleName, W / 2, 830);
+  if (r.gruender) { x.fillStyle = '#a8741a'; x.font = '800 32px "Segoe UI", sans-serif'; x.fillText(`★  GRÜNDER*IN${D.dorfname ? ' VON ' + D.dorfname.toUpperCase() : ''}  ★`, W / 2, 874); }
+  x.font = '600 40px "Segoe UI", sans-serif'; x.fillStyle = '#3e2c1a';
+  x.fillText(`Haus ${r.house}  ·  Bewohner Nr. ${fmt(r.nr)}`, W / 2, 920);
+  x.fillText(`Ankunft: ${D.zeitalterBeiAnkunft?.[r.folge] || D.zeitalter}`, W / 2, 985);
+  if (r.laufbahn?.length > 1) { x.font = '600 30px "Segoe UI", sans-serif'; x.fillStyle = '#6b4a2a'; wrap(x, 'Laufbahn: ' + r.laufbahn.map(l => l.beruf).join(' → '), W / 2, 1040, W - 260, 36); }
+  x.fillStyle = '#8a6442'; x.font = 'italic 34px "Segoe UI", sans-serif'; x.fillText('Ihr entscheidet. Wir simulieren.', W / 2, 1100);
+  x.fillStyle = '#ffffff'; x.font = '700 40px "Segoe UI", sans-serif'; x.fillText('Mach mit und werde Bewohner:', W / 2, 1255);
+  x.fillStyle = '#e6c25a'; x.fillText(D.tiktokName || 'WeltenLabor auf TikTok', W / 2, 1310);
+  $('ausweis').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('dl').onclick = () => { const a = document.createElement('a'); a.download = `WeltenLabor_${r.name.replace(/[^\w.-]/g, '')}.png`; a.href = c.toDataURL('image/png'); a.click(); };
+  $('share').onclick = () => c.toBlob(async b => {
+    const f = new File([b], `WeltenLabor_${r.name.replace(/[^\w.-]/g, '')}.png`, { type: 'image/png' });
+    if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: 'Mein WeltenLabor-Ausweis' }).catch(() => {});
+    else $('dl').click();
+  });
+}
+function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+</script>
+</body>
+</html>
