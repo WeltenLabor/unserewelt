@@ -1,26 +1,27 @@
 {
- "generiert": "2026-12-04T23:21:35.534Z",
+ "generiert": "2026-12-06T12:33:22.813Z",
  "tiktok": "https://www.tiktok.com/@weltenlabor",
  "tiktokName": "@WeltenLabor",
- "folge": 1,
+ "folge": 2,
  "dorfname": "",
  "lager": false,
+ "ort": "",
  "haeuser": false,
  "flussname": "",
- "bewohner": 0,
+ "bewohner": 12,
  "siedlungen": 0,
  "zeitalter": "Steinzeit",
  "zeitalterNr": 1,
  "zeitalterGesamt": 14,
  "staffel": {
-  "nr": 1,
-  "name": "Ankunft",
-  "hint": "Was ist neu in diesem Zeitalter? Abstimmung: Was bauen wir zuerst?",
+  "nr": 2,
+  "name": "Aufbau",
+  "hint": "Das gewählte Gebäude entsteht. Neue Abstimmung (Dilemma).",
   "plan": 6,
   "min": 5,
   "max": 8
  },
- "fortschritt": 0,
+ "fortschritt": 0.11000000000000001,
  "naechstesZeitalter": "Kupfersteinzeit",
  "gebaut": [],
  "offen": [
@@ -40,8 +41,8 @@
  },
  "weltwunder": [],
  "likeZiele": {
-  "need2": null,
-  "need3": null
+  "need2": 20,
+  "need3": 30
  },
  "abstimmung": {
   "intro": "Unsere Welt ist noch leer. Wo sollen die ersten Menschen ihr Lager aufschlagen?",
@@ -58,11 +59,261 @@
   ],
   "vorschlag": false
  },
- "chronik": [],
- "register": [],
+ "chronik": [
+  {
+   "folge": 2,
+   "question": "Die Ersten, die gekommen sind",
+   "answer": "Unsere 10 Gründer",
+   "text": "Unsere 10 Gründer",
+   "by": null,
+   "names": [
+    "Alphas Alien ⚛️",
+    "miran_2729",
+    "Ol_pia",
+    "LuckyStranger",
+    "Max Her",
+    "INSIDE",
+    "Nunga-Bunga72",
+    "Meri",
+    "Mitsch",
+    "(•_•)"
+   ]
+  }
+ ],
+ "register": [
+  {
+   "name": "@Alphas Alien ⚛️",
+   "nr": 1,
+   "house": 1,
+   "bild": "ausweis/alphas-alien-b171h8.png",
+   "gruender": true,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 2,
+   "laufbahn": [
+    {
+     "folge": 2,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@miran_2729",
+   "nr": 2,
+   "house": 1,
+   "bild": "ausweis/miran-2729-1hzdlgr.png",
+   "gruender": true,
+   "figur": "w",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 2,
+   "laufbahn": [
+    {
+     "folge": 2,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Ol_pia",
+   "nr": 3,
+   "house": 1,
+   "bild": "ausweis/ol-pia-1k0hyrr.png",
+   "gruender": true,
+   "figur": "w",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 2,
+   "laufbahn": [
+    {
+     "folge": 2,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@LuckyStranger",
+   "nr": 4,
+   "house": 1,
+   "bild": "ausweis/luckystranger-1wapky1.png",
+   "gruender": true,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 2,
+   "laufbahn": [
+    {
+     "folge": 2,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Max Her",
+   "nr": 5,
+   "house": 1,
+   "bild": "ausweis/max-her-1k7e51o.png",
+   "gruender": true,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 2,
+   "laufbahn": [
+    {
+     "folge": 2,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@INSIDE",
+   "nr": 6,
+   "house": 2,
+   "bild": "ausweis/inside-l97zdd.png",
+   "gruender": true,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 2,
+   "laufbahn": [
+    {
+     "folge": 2,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Nunga-Bunga72",
+   "nr": 7,
+   "house": 2,
+   "bild": "ausweis/nunga-bunga72-1vnetol.png",
+   "gruender": true,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 2,
+   "laufbahn": [
+    {
+     "folge": 2,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Meri",
+   "nr": 8,
+   "house": 2,
+   "bild": "ausweis/meri-1z0wvlq.png",
+   "gruender": true,
+   "figur": "w",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 2,
+   "laufbahn": [
+    {
+     "folge": 2,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Mitsch",
+   "nr": 9,
+   "house": 2,
+   "bild": "ausweis/mitsch-1sf1nv2.png",
+   "gruender": true,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 2,
+   "laufbahn": [
+    {
+     "folge": 2,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@(•_•)",
+   "nr": 10,
+   "house": 2,
+   "bild": "ausweis/bewohner-1m4u12q.png",
+   "gruender": true,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 2,
+   "laufbahn": [
+    {
+     "folge": 2,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Чарльз",
+   "nr": 11,
+   "house": 3,
+   "bild": "ausweis/bewohner-w7ioap.png",
+   "gruender": false,
+   "figur": "w",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 2,
+   "laufbahn": [
+    {
+     "folge": 2,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@spyrofire0815",
+   "nr": 12,
+   "house": 3,
+   "bild": "ausweis/spyrofire0815-1igwmp6.png",
+   "gruender": false,
+   "figur": "w",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 2,
+   "laufbahn": [
+    {
+     "folge": 2,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  }
+ ],
  "aufrufe": [],
  "zeitalterBeiAnkunft": {
-  "1": "Steinzeit"
+  "1": "Steinzeit",
+  "2": "Steinzeit"
  },
  "zeitalterBild": "bilder/zeitalter_01.jpg",
  "ui": {
@@ -72,6 +323,17 @@
   "stern_leer": "bilder/ui/stern_leer.webp",
   "stern_voll": "bilder/ui/stern_voll.webp",
   "tafel": "bilder/ui/tafel.webp"
+ },
+ "berufBilder": {
+  "ahnen": "bilder/berufe/ahnen.png",
+  "feld": "bilder/berufe/feld.png",
+  "fischer": "bilder/berufe/fischer.png",
+  "hirte": "bilder/berufe/hirte.png",
+  "holz": "bilder/berufe/holz.png",
+  "jaeger": "bilder/berufe/jaeger.png",
+  "schmied": "bilder/berufe/schmied.png",
+  "toepfer": "bilder/berufe/toepfer.png",
+  "weber": "bilder/berufe/weber.png"
  },
  "logo": "bilder/logo.jpg",
  "hintergrund": "bilder/holz.jpg"

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WeltenLabor – Dorfseite</title>
-<meta name="description" content="WeltenLabor: Eine Community baut gemeinsam eine Welt. Bewohner-Register, Fortschritt und Dorfchronik.">
+<title>WeltenLabor – Unsere Welt</title>
+<meta name="description" content="WeltenLabor: Eine Community baut gemeinsam eine Welt. Bewohner-Register, Fortschritt und Chronik der Zivilisation.">
 <style>
   :root { --navy: #16263d; --navy2: #0f1b2c; --teal: #8fd3cf; --gold: #e6c25a; --text: #eef3f7; --muted: #a9b8c6; --card: #1c2f48; --line: rgba(255,255,255,.1); }
   * { box-sizing: border-box; }
@@ -94,10 +94,11 @@
     <div id="ausweis" hidden>
       <canvas id="cv" width="1080" height="1350"></canvas>
       <div class="btns"><button id="dl">Ausweis speichern</button><button id="share" class="alt">Teilen</button></div>
+      <p class="muted" id="figurhinweis" hidden style="text-align:center;margin-top:10px">Falsches Geschlecht bei deiner Figur? <a id="figurlink" target="_blank" rel="noopener" style="color:#e6c25a;font-weight:700">Schreib uns eine Privatnachricht auf TikTok</a> – wir ändern es in der nächsten Folge.</p>
     </div>
   </section>
 
-  <section id="sec-chronik"><img class="erzaehler" id="erzaehler" alt="" hidden><h2>Dorfchronik</h2><ol class="chronik" id="chronik"></ol></section>
+  <section id="sec-chronik"><img class="erzaehler" id="erzaehler" alt="" hidden><h2>Chronik der Zivilisation</h2><ol class="chronik" id="chronik"></ol></section>
 
   <footer>
     <div id="tiktok"></div>
@@ -121,7 +122,9 @@ let D;
   if (U.schild) $('dorf').classList.add('schild');
   if (U.karte) $('sec-chronik').classList.add('pergament');
   if (U.erzaehler && U.karte) { $('erzaehler').src = U.erzaehler; $('erzaehler').hidden = false; }
-  $('dorf').textContent = D.dorfname || (D.haeuser ? 'Unser Dorf' : D.lager ? 'Unser erstes Lager' : 'Unsere Welt');
+  // Siedlungen heißen nach ihrer Lage, bis sie per Namensvorschlag einen echten Namen bekommen (Nutzer 06.12.)
+  const lage = { huegel: 'auf dem Hügel', fluss: 'am Fluss' }[D.ort];
+  $('dorf').textContent = D.dorfname || (lage ? (D.haeuser ? 'Die Siedlung ' : 'Das Lager ') + lage : D.haeuser ? 'Unsere Siedlung' : D.lager ? 'Unser erstes Lager' : 'Unsere Welt');
   if (U.schild) { const el = $('dorf'); let f = 28; requestAnimationFrame(() => { while (el.scrollWidth > el.clientWidth && f > 14) el.style.fontSize = (--f) + 'px'; }); }   // Name passt auf das Schild
   const SI = D.siedlungen || 0, siWort = SI === 1 ? 'Siedlung' : 'Siedlungen';
   // So heißt unsere Welt: Zeitalter · Bewohner · Siedlungen (keine Folgen, keine Siedlungsstufen)
@@ -150,7 +153,7 @@ let D;
   if (D.aufrufe?.length) $('gesucht').innerHTML = D.aufrufe.map(a => `<div class="opt"><b>${a.icon}</b><span>${esc(a.beruf)} <span class="muted">· noch ${a.frei} ${a.frei === 1 ? 'Platz' : 'Plätze'}</span></span></div>`).join('')
     + `<p class="muted">Du bist schon Bewohner? Schreib das Stichwort (z. B. <b>${esc(D.aufrufe[0].stichwort)}</b>) unter das neueste Video. Wählen kann jede*r, die/der noch Jäger &amp; Sammler ist – einmal, dann bleibt der Beruf und wächst mit den Zeitaltern mit. Melden sich mehr, als Plätze frei sind, hat Vorrang, wer am längsten bei uns lebt (niedrigste Bewohner-Nr.).</p>`;
   else $('sec-gesucht').hidden = true;
-  $('chronik').innerHTML = D.chronik.slice().reverse().map(c => `<li><b>${esc(c.text || c.answer)}</b><small>${esc(c.question)} → ${esc(c.answer)}${c.by ? ` · erdacht von ${esc(c.by)}` : ''}</small></li>`).join('') || '<li class="muted">Noch keine Einträge.</li>';
+  $('chronik').innerHTML = D.chronik.slice().reverse().map(c => c.names ? `<li><b>★ ${esc(c.text)}</b><div>${c.names.map(esc).join(' · ')}</div><small>${esc(c.question)}</small></li>` : `<li><b>${esc(c.text || c.answer)}</b><small>${esc(c.question)} → ${esc(c.answer)}${c.by ? ` · erdacht von ${esc(c.by)}` : ''}</small></li>`).join('') || '<li class="muted">Noch keine Einträge.</li>';
   $('gen').textContent = new Date(D.generiert).toLocaleString('de-DE');
   if (D.tiktok) $('tiktok').innerHTML = `<a href="${esc(D.tiktok)}" target="_blank" rel="noopener">WeltenLabor auf TikTok</a><br>`;
   const h = location.hash.slice(1); if (h) { $('q').value = decodeURIComponent(h); search(); }
@@ -161,7 +164,7 @@ function search() {
   const q = $('q').value.trim().toLowerCase().replace(/^@/, '');
   if (q.length < 2) { $('hits').innerHTML = ''; return; }
   const hits = D.register.filter(r => r.name.toLowerCase().replace(/^@/, '').includes(q)).slice(0, 8);
-  $('hits').innerHTML = hits.map((r, i) => `<div class="hit" data-i="${D.register.indexOf(r)}"><span>${r.icon} <b>${esc(r.name)}</b>${r.gruender ? ' <span style="color:#e6c25a">★ Gründer*in</span>' : ''}</span><span class="muted">${esc(r.roleName)} · Haus ${r.house}</span></div>`).join('')
+  $('hits').innerHTML = hits.map((r, i) => `<div class="hit" data-i="${D.register.indexOf(r)}"><span>${berufIcon(r, 30)} <b>${esc(r.name)}</b>${r.gruender ? ' <span style="color:#e6c25a">★ Gründer*in</span>' : ''}</span><span class="muted">${esc(r.roleName)} · Haus ${r.house}</span></div>`).join('')
     || '<p class="muted">Kein Treffer. Neue Bewohner stehen hier nach ihrer Begrüßung im Video.</p>';
   document.querySelectorAll('.hit').forEach(el => el.onclick = () => ausweis(D.register[+el.dataset.i]));
   if (hits.length === 1) ausweis(hits[0]);
@@ -174,7 +177,13 @@ function wrap(x, text, cx, y, maxW, lh) {
   for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
   lines.push(line); lines.forEach((l, i) => x.fillText(l, cx, y + i * lh)); return lines.length;
 }
+const BICON = {};   // geladene Berufssymbole (Bild statt Emoji)
+const berufIcon = (r, px) => D.berufBilder?.[r.beruf] ? `<img src="${D.berufBilder[r.beruf]}" alt="" style="width:${px}px;height:${px}px;vertical-align:middle">` : r.icon;
 function ausweis(r) {
+  const bb = D.berufBilder?.[r.beruf];
+  if (bb && BICON[bb] === undefined) { const im = new Image(); BICON[bb] = 'laden'; im.onload = () => { BICON[bb] = im; ausweis(r); }; im.onerror = () => { BICON[bb] = null; ausweis(r); }; im.src = bb; return; }
+  if (bb && BICON[bb] === 'laden') return;
+  const bIcon = bb ? BICON[bb] : null;
   if (r.bild && r._img === undefined) {   // Porträt erst laden, dann zeichnen
     const im = new Image(); im.onload = () => { r._img = im; ausweis(r); }; im.onerror = () => { r._img = null; ausweis(r); }; im.src = r.bild; return;
   }
@@ -194,9 +203,10 @@ function ausweis(r) {
   if (img) { x.save(); x.beginPath(); x.arc(W / 2, 470, 146, 0, Math.PI * 2); x.clip(); x.drawImage(img, W / 2 - 175, 470 - 160, 350, 350); x.restore(); }
   x.strokeStyle = '#8a6442'; x.lineWidth = 10; x.beginPath(); x.arc(W / 2, 470, 150, 0, Math.PI * 2); x.stroke();
   if (img) {   // Berufssymbol als kleine Plakette
-    x.fillStyle = '#efe3c8'; x.beginPath(); x.arc(W / 2 + 118, 575, 50, 0, Math.PI * 2); x.fill(); x.lineWidth = 7; x.stroke();
-    x.font = '58px ' + EMO; x.fillText(r.icon, W / 2 + 118, 596);
-  } else { x.font = '170px ' + EMO; x.fillText(r.icon, W / 2, 530); }
+    x.fillStyle = '#efe3c8'; x.beginPath(); x.arc(W / 2 + 118, 575, 54, 0, Math.PI * 2); x.fill(); x.lineWidth = 7; x.stroke();
+    if (bIcon) x.drawImage(bIcon, W / 2 + 118 - 42, 575 - 42, 84, 84); else { x.font = '58px ' + EMO; x.fillText(r.icon, W / 2 + 118, 596); }
+  } else if (bIcon) x.drawImage(bIcon, W / 2 - 120, 470 - 120, 240, 240);
+  else { x.font = '170px ' + EMO; x.fillText(r.icon, W / 2, 530); }
   x.fillStyle = '#2a1a0e'; x.font = '900 76px "Segoe UI", sans-serif'; wrap(x, r.name, W / 2, 735, W - 260, 80);
   x.fillStyle = '#6b4a2a'; x.font = '700 50px "Segoe UI", sans-serif'; x.fillText(r.roleName, W / 2, 830);
   if (r.gruender) { x.fillStyle = '#a8741a'; x.font = '800 32px "Segoe UI", sans-serif'; x.fillText(`★  GRÜNDER*IN${D.dorfname ? ' VON ' + D.dorfname.toUpperCase() : ''}  ★`, W / 2, 874); }
@@ -207,6 +217,7 @@ function ausweis(r) {
   x.fillStyle = '#8a6442'; x.font = 'italic 34px "Segoe UI", sans-serif'; x.fillText('Ihr entscheidet. Wir simulieren.', W / 2, 1100);
   x.fillStyle = '#ffffff'; x.font = '700 40px "Segoe UI", sans-serif'; x.fillText('Mach mit und werde Bewohner:', W / 2, 1255);
   x.fillStyle = '#e6c25a'; x.fillText(D.tiktokName || 'WeltenLabor auf TikTok', W / 2, 1310);
+  $('figurhinweis').hidden = !!r.figurGewaehlt; $('figurlink').href = D.tiktok || 'https://www.tiktok.com/';
   $('ausweis').scrollIntoView({ behavior: 'smooth', block: 'start' });
   $('dl').onclick = () => { const a = document.createElement('a'); a.download = `WeltenLabor_${r.name.replace(/[^\w.-]/g, '')}.png`; a.href = c.toDataURL('image/png'); a.click(); };
   $('share').onclick = () => c.toBlob(async b => {
