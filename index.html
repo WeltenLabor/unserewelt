@@ -65,6 +65,7 @@
     color: #fff4e0; text-shadow: 0 1px 3px rgba(0,0,0,.8); font-size: 17px; gap: 6%; }
   .opt.tafel b { position: absolute; left: 14.44%; top: 45.05%; transform: translate(-50%, -50%); background: none; color: #4a3520; font-size: 22px; line-height: 1; width: 12.4%; height: auto; aspect-ratio: 1; display: grid; place-items: center; padding: 0; margin: 0; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
   .stern { width: 1.25em; height: 1.25em; vertical-align: -0.28em; margin: 0 1px; }
+  ul.regeln-sterne { margin: 0; padding-left: 20px; } ul.regeln-sterne li { margin: 3px 0; }
   .sterne-gross .stern { width: 38px; height: 38px; }
   section.pergament { position: relative; background: none !important; backdrop-filter: none !important; border: 34px solid transparent; border-image: var(--karte) 95 fill / 34px stretch;
     padding: 6px 24px 30px 16px; color: #3b2612; margin-top: 120px; }
@@ -74,6 +75,9 @@
   section.pergament ol.chronik small, section.pergament .muted { color: #6b4a2a; }
   .erzaehler { position: absolute; left: 50%; transform: translateX(-50%); top: -168px; width: 210px; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(0,0,0,.6)); }
   section.pergament h2 { margin-top: 28px; text-align: center; }
+  /* Neues Chronik-Pergament (Nutzer 07.12.): Birkenrahmen mit Leder, ohne Verzierungen. Ränder wiederholen die Schnürung statt sie zu strecken. */
+  section.pergament.rahmen { border-width: 66px 61px 64px 61px; border-image: var(--karte) 165 152 160 152 fill / 66px 61px 64px 61px round; padding: 0 8px 10px 8px; }
+  section.pergament.rahmen h2 { margin-top: 34px; }
   footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 26px; line-height: 1.6; }
   footer a { color: var(--teal); }
 </style>
@@ -126,8 +130,10 @@ let D;
   if (D.hintergrund) { B.setProperty('--holz', `url('${D.hintergrund}')`); document.body.classList.add('holz'); }
   if (D.logo) { $('logo').src = D.logo; $('logo').hidden = false; document.body.classList.add('mitlogo'); }
   for (const k of ['schild', 'tafel', 'karte']) if (U[k]) B.setProperty('--' + k, `url('${U[k]}')`);
+  if (U.karte_seite) B.setProperty('--karte', `url('${U.karte_seite}')`);   // Pergament ohne Muschel/Pfeilspitze: gestreckt lagen sie über dem Text
   if (U.schild) $('dorf').classList.add('schild');
   if (U.karte) $('sec-chronik').classList.add('pergament');
+  if (U.karte_seite) $('sec-chronik').classList.add('rahmen');
   if (U.erzaehler && U.karte) { $('erzaehler').src = U.erzaehler; $('erzaehler').hidden = false; }
   // Siedlungen heißen nach ihrer Lage, bis sie per Namensvorschlag einen echten Namen bekommen (Nutzer 06.12.)
   const lage = { huegel: 'auf dem Hügel', fluss: 'am Fluss' }[D.ort];
@@ -147,10 +153,19 @@ let D;
       ${D.gebaut.length ? `<div class="zsub">Gebaut: ${D.gebaut.map(k => `${esc(k.name)} ${st(k.sterne)}`).join(' · ')}</div>` : ''}</div></div>
     <div class="zinfo">${D.weltwunder?.length ? `<b>Weltwunder:</b> ${D.weltwunder.map(w => `${esc(w.name)} der ${esc(w.zeitalter)} (${esc(w.stufe)})`).join(' · ')}` : ''}</div>`;
   const z = D.likeZiele;
-  // Sterne des Zeitalters erst zeigen, wenn es eine Wertung gibt (am Anfang stünde sonst „0 von 0“)
-  $('bau').innerHTML = `${D.sterne.max ? `<div style="font-size:20px;font-weight:800">Sterne dieses Zeitalters</div><div class="sterne-gross" style="margin:6px 0 8px">${sterne(D.sterne.stars, D.sterne.max)}</div>` : ''}
-    <div class="muted">${z?.need3 ? `Neuestes Video: ab <b>${fmt(z.need3)} Likes</b> wird das nächste Gebäude ${sterne(3)} prächtig, ab ${fmt(z.need2)} Likes ${sterne(2)} solide, darunter ${sterne(1)} schlicht.`
-      : `Je mehr Likes das neueste Video bekommt, desto prächtiger wird das nächste Gebäude: ${sterne(1)} schlicht, ${sterne(2)} solide, ${sterne(3)} prächtig.`} Gebaut wird trotzdem immer. Im Finale jedes Zeitalters entsteht ein Weltwunder – je mehr Sterne, desto prächtiger.</div>`;
+  // Beides zeigen (Nutzer 07.12.): die Zeitalter-Bilanz auf 5 ★ und darunter jedes Gebäude mit seinen 1–3 ★
+  const voll = n => sterne(n, n);   // nur gefüllte Sterne – leere neben der Zahl verwirren
+  const ziel = z?.need3 ? `ab <b>${fmt(z.need3)} Likes</b> ${voll(3)}, ab <b>${fmt(z.need2)}</b> ${voll(2)}, darunter ${voll(1)}`
+    : `je mehr Likes, desto mehr Sterne`;
+  $('bau').innerHTML = `<div style="font-size:20px;font-weight:800">Sterne dieses Zeitalters</div><div class="sterne-gross" style="margin:6px 0 4px">${sterne(D.sterne.zeitalter || 0, D.sterne.von || 5)}</div>
+    <div class="muted" style="margin-bottom:10px">${D.gebaut.length ? `Gebaut: ${D.gebaut.map(k => `${esc(k.name)} ${voll(k.sterne)}`).join(' · ')}` : 'Noch nichts gebaut.'}</div>
+    <div style="font-weight:700;margin-bottom:4px">So sammeln wir Sterne</div>
+    <ul class="muted regeln-sterne">
+      <li>Jedes neue Gebäude bekommt 1 bis 3 Sterne – je nachdem, wie viele Likes das neueste Video hat.</li>
+      <li>Nächstes Gebäude: ${ziel}.</li>
+      <li>Je 2 Gebäude-Sterne ergeben 1 Stern fürs Zeitalter (höchstens 5).</li>
+      <li>Im Finale entsteht das Weltwunder – je mehr Sterne das Zeitalter hat, desto prächtiger.</li>
+    </ul>`;
   if (D.abstimmung) $('vote').innerHTML = `${D.abstimmung.intro ? `<p class="muted" style="margin-top:0">${esc(D.abstimmung.intro)}</p>` : ''}<div style="font-size:19px;font-weight:800">${esc(D.abstimmung.question)}</div>
     ${D.abstimmung.vorschlag ? `<div class="opt"><b>💬</b>Schreib deinen Namensvorschlag unter das neueste Video.</div>
       <div class="opt"><b>♥</b>Der Vorschlag mit den meisten Likes gewinnt.</div><div class="opt"><b>★</b>Wer ihn erfunden hat, kommt für immer in die Chronik.</div>`
