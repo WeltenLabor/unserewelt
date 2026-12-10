@@ -1,62 +1,66 @@
 {
- "generiert": "2026-12-08T17:29:55.524Z",
+ "generiert": "2026-12-10T17:15:57.633Z",
  "tiktok": "https://www.tiktok.com/@weltenlabor",
  "tiktokName": "@WeltenLabor",
- "folge": 3,
+ "folge": 4,
  "dorfname": "",
  "lager": true,
  "ort": "fluss",
- "haeuser": false,
+ "haeuser": true,
  "flussname": "",
- "bewohner": 58,
+ "bewohner": 94,
  "siedlungen": 1,
  "zeitalter": "Steinzeit",
  "zeitalterNr": 1,
  "zeitalterGesamt": 14,
  "staffel": {
-  "nr": 3,
+  "nr": 4,
   "name": "Aufbau",
-  "hint": "Gebäude entsteht. Neue Abstimmung (Ereignis oder Name).",
+  "hint": "Gebäude entsteht. Neue Abstimmung (Dilemma).",
   "plan": 6,
   "min": 5,
   "max": 8
  },
- "fortschritt": 0.22000000000000003,
+ "fortschritt": 0.43000000000000005,
  "naechstesZeitalter": "Kupfersteinzeit",
- "gebaut": [],
+ "gebaut": [
+  {
+   "name": "Fischplatz",
+   "sterne": 3
+  }
+ ],
  "offen": [
   "Getreidefeld",
   "Viehgehege",
   "Ahnenplatz",
-  "Fischplatz",
   "Holzplatz",
   "Webhütte",
   "Holzkastenbrunnen",
   "Feuersteinbergwerk"
  ],
  "sterne": {
-  "stars": 0,
-  "max": 0,
-  "episodes": 0,
-  "zeitalter": 0,
+  "stars": 3,
+  "max": 3,
+  "episodes": 1,
+  "zeitalter": 1,
   "von": 5
  },
  "weltwunder": [],
  "likeZiele": {
-  "need2": 34,
-  "need3": 51
+  "need2": 47,
+  "need3": 71
  },
  "abstimmung": {
-  "intro": "Das Wild zieht weiter. Bald kommt der Winter – bis dahin schaffen wir nur eins.",
-  "question": "Was bauen wir zuerst?",
+  "intro": "Die Nächte werden kälter. Der Winter steht vor der Tür.",
+  "question": "Wie kommen wir durch den Winter?",
   "options": [
    {
     "key": "A",
-    "label": "Ein Feld anlegen"
+    "label": "Einen Holzplatz am Waldrand anlegen"
    },
    {
     "key": "B",
-    "label": "Einen Fischplatz am Ufer bauen"
+    "label": "Eine Webhütte bauen"
    }
   ],
   "vorschlag": false
@@ -86,6 +90,13 @@
    "question": "Wo gründen wir unser Dorf?",
    "answer": "Am Fluss",
    "text": "Wir gründen unser Dorf am Fluss – mit Wasser, Fischen und fruchtbarem Boden direkt vor der Tür.",
+   "by": null
+  },
+  {
+   "folge": 4,
+   "question": "Was bauen wir zuerst?",
+   "answer": "Einen Fischplatz am Ufer bauen",
+   "text": "Am Ufer bauen wir einen Steg mit Reusen – unser erster Fischplatz.",
    "by": null
   }
  ],
@@ -1191,13 +1202,705 @@
      "beruf": "Jäger & Sammler"
     }
    ]
+  },
+  {
+   "name": "@Flex",
+   "nr": 59,
+   "house": 12,
+   "bild": "ausweis/flex-17s3zcj.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Marcus Reinhardt",
+   "nr": 60,
+   "house": 12,
+   "bild": "ausweis/marcus-reinhardt-iiun7s.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Finn",
+   "nr": 61,
+   "house": 13,
+   "bild": "ausweis/finn-iw4nwg.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@meine Lego Welt",
+   "nr": 62,
+   "house": 13,
+   "bild": "ausweis/meine-lego-welt-1owt7q0.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Леонид Ильич Брежнев",
+   "nr": 63,
+   "house": 13,
+   "bild": "ausweis/bewohner-5f3z2a.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Thaddäus",
+   "nr": 64,
+   "house": 13,
+   "bild": "ausweis/thadd-us-19vabqc.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Elias",
+   "nr": 65,
+   "house": 13,
+   "bild": "ausweis/elias-r7e8p6.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Photo",
+   "nr": 66,
+   "house": 14,
+   "bild": "ausweis/photo-r4c99.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@langek940",
+   "nr": 67,
+   "house": 14,
+   "bild": "ausweis/langek940-111k941.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@alium",
+   "nr": 68,
+   "house": 14,
+   "bild": "ausweis/alium-15hnfdm.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@SweeX667",
+   "nr": 69,
+   "house": 14,
+   "bild": "ausweis/sweex667-1phq622.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Troac",
+   "nr": 70,
+   "house": 14,
+   "bild": "ausweis/troac-1xu7dln.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Eike",
+   "nr": 71,
+   "house": 15,
+   "bild": "ausweis/eike-g1h92g.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Skullschmiede",
+   "nr": 72,
+   "house": 15,
+   "bild": "ausweis/skullschmiede-5veg.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Tungdil_G0ldhand",
+   "nr": 73,
+   "house": 15,
+   "bild": "ausweis/tungdil-g0ldhand-1i1om7v.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Faceman1989",
+   "nr": 74,
+   "house": 15,
+   "bild": "ausweis/faceman1989-o33jte.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@LukeNova",
+   "nr": 75,
+   "house": 15,
+   "bild": "ausweis/lukenova-1c299jv.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@nailik1730",
+   "nr": 76,
+   "house": 16,
+   "bild": "ausweis/nailik1730-1wkqfnf.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Simon H",
+   "nr": 77,
+   "house": 16,
+   "bild": "ausweis/simon-h-zw230x.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@crumms_",
+   "nr": 78,
+   "house": 16,
+   "bild": "ausweis/crumms-heaaxz.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Jan",
+   "nr": 79,
+   "house": 16,
+   "bild": "ausweis/jan-1b0nimb.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Der_Tekkinator",
+   "nr": 80,
+   "house": 16,
+   "bild": "ausweis/der-tekkinator-195uev6.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Ara gon170",
+   "nr": 81,
+   "house": 17,
+   "bild": "ausweis/ara-gon170-6th3rz.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@André",
+   "nr": 82,
+   "house": 17,
+   "bild": "ausweis/andr-g9udgd.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@bobibauer",
+   "nr": 83,
+   "house": 17,
+   "bild": "ausweis/bobibauer-12gro8p.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@NanoEngel",
+   "nr": 84,
+   "house": 17,
+   "bild": "ausweis/nanoengel-pc2fam.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@der Speedy",
+   "nr": 85,
+   "house": 17,
+   "bild": "ausweis/der-speedy-wyjqpt.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Chris Schmidt",
+   "nr": 86,
+   "house": 18,
+   "bild": "ausweis/chris-schmidt-109smhu.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@dominik",
+   "nr": 87,
+   "house": 18,
+   "bild": "ausweis/dominik-x2hezg.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@kreuzer",
+   "nr": 88,
+   "house": 18,
+   "bild": "ausweis/kreuzer-t9zom9.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Goldländ",
+   "nr": 89,
+   "house": 18,
+   "bild": "ausweis/goldl-nd-1nhqltj.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@marcopolo",
+   "nr": 90,
+   "house": 18,
+   "bild": "ausweis/marcopolo-g7ejop.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Aidechse",
+   "nr": 91,
+   "house": 19,
+   "bild": "ausweis/aidechse-yzvakr.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Georgios Vasilakis",
+   "nr": 92,
+   "house": 19,
+   "bild": "ausweis/georgios-vasilakis-6xiwfe.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Marco_Besoin",
+   "nr": 93,
+   "house": 19,
+   "bild": "ausweis/marco-besoin-1v07ddy.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
+  },
+  {
+   "name": "@Tobi_93sk",
+   "nr": 94,
+   "house": 19,
+   "bild": "ausweis/tobi-93sk-e8kj5b.png",
+   "gruender": false,
+   "figur": "m",
+   "figurGewaehlt": false,
+   "roleName": "Jäger & Sammler",
+   "icon": "🏹",
+   "beruf": "jaeger",
+   "folge": 4,
+   "laufbahn": [
+    {
+     "folge": 4,
+     "beruf": "Jäger & Sammler"
+    }
+   ]
   }
  ],
- "aufrufe": [],
+ "aufrufe": [
+  {
+   "beruf": "Fischer*in",
+   "icon": "🐟",
+   "frei": 5,
+   "stichwort": "FISCHER"
+  }
+ ],
  "zeitalterBeiAnkunft": {
   "1": "Steinzeit",
   "2": "Steinzeit",
-  "3": "Steinzeit"
+  "3": "Steinzeit",
+  "4": "Steinzeit"
  },
  "zeitalterBild": "bilder/zeitalter_01.jpg",
  "ui": {
