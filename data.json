@@ -1,5 +1,5 @@
 {
- "generiert": "2026-12-10T17:15:57.633Z",
+ "generiert": "2026-12-11T16:04:13.188Z",
  "tiktok": "https://www.tiktok.com/@weltenlabor",
  "tiktokName": "@WeltenLabor",
  "folge": 4,
@@ -98,6 +98,13 @@
    "answer": "Einen Fischplatz am Ufer bauen",
    "text": "Am Ufer bauen wir einen Steg mit Reusen – unser erster Fischplatz.",
    "by": null
+  },
+  {
+   "folge": 4,
+   "question": "Unser Weg durch die Zeit",
+   "answer": "Der Technologiebaum entsteht",
+   "text": "Auf Mitschs Rat beginnen wir, unser Wissen zu ordnen. Jede Entdeckung baut auf der vorigen auf – vom Feuerstein bis zu den Sternen.",
+   "by": "Mitsch"
   }
  ],
  "register": [
@@ -1901,6 +1908,967 @@
   "2": "Steinzeit",
   "3": "Steinzeit",
   "4": "Steinzeit"
+ },
+ "baum": {
+  "jetzt": 0,
+  "zeit": [
+   [
+    "Steinzeit",
+    "ab 5500 v. Chr."
+   ],
+   [
+    "Kupfersteinzeit",
+    "ab 4300 v. Chr."
+   ],
+   [
+    "Bronzezeit",
+    "ab 2200 v. Chr."
+   ],
+   [
+    "Eisenzeit",
+    "ab 800 v. Chr."
+   ],
+   [
+    "Antike (Römerzeit)",
+    "Römerzeit"
+   ],
+   [
+    "Mittelalter",
+    "500–1500"
+   ],
+   [
+    "Renaissance",
+    "um 1500"
+   ],
+   [
+    "Barock",
+    "um 1650"
+   ],
+   [
+    "Aufklärung",
+    "um 1750"
+   ],
+   [
+    "Industriezeitalter",
+    "um 1850"
+   ],
+   [
+    "Moderne",
+    "um 1950"
+   ],
+   [
+    "Digitales Zeitalter",
+    "um 2000"
+   ],
+   [
+    "Zukunftszeitalter",
+    "Ausblick"
+   ],
+   [
+    "Weltraumzeitalter",
+    "Ausblick"
+   ]
+  ],
+  "zweige": {
+   "nah": {
+    "n": "Nahrung & Landwirtschaft",
+    "k": "Nahrung",
+    "i": "🌾",
+    "c": "#6f8f2f"
+   },
+   "sie": {
+    "n": "Siedlung & Architektur",
+    "k": "Siedlung",
+    "i": "🏠",
+    "c": "#a0522d"
+   },
+   "hand": {
+    "n": "Handwerk & Produktion",
+    "k": "Handwerk",
+    "i": "🔨",
+    "c": "#b07a1e"
+   },
+   "roh": {
+    "n": "Rohstoffe & Energie",
+    "k": "Rohstoffe",
+    "i": "🔥",
+    "c": "#b8372b"
+   },
+   "weg": {
+    "n": "Wege, Handel & Verkehr",
+    "k": "Wege",
+    "i": "🛶",
+    "c": "#2f6f8f"
+   },
+   "wis": {
+    "n": "Wissen & Kommunikation",
+    "k": "Wissen",
+    "i": "📜",
+    "c": "#5b4a9a"
+   },
+   "gem": {
+    "n": "Gemeinschaft & Gesellschaft",
+    "k": "Gemein-schaft",
+    "i": "🤝",
+    "c": "#8a3d6b"
+   }
+  },
+  "knoten": [
+   {
+    "id": "feld",
+    "z": "nah",
+    "a": 0,
+    "t": "Getreidefeld",
+    "s": "frei",
+    "b": [],
+    "info": "Emmer und Einkorn – die ersten Felder."
+   },
+   {
+    "id": "gehege",
+    "z": "nah",
+    "a": 0,
+    "t": "Viehgehege",
+    "s": "frei",
+    "b": [],
+    "info": "Ziegen und Schafe hinter Flechtwerk."
+   },
+   {
+    "id": "fischplatz",
+    "z": "nah",
+    "a": 0,
+    "t": "Fischplatz",
+    "s": "fertig",
+    "b": [],
+    "info": "Steg, Fischzaun und Reusen am Ufer.",
+    "st": 3
+   },
+   {
+    "id": "raeuchern",
+    "z": "nah",
+    "a": 0,
+    "t": "Räuchergestell",
+    "s": "idee",
+    "b": [
+     "fischplatz"
+    ],
+    "info": "Fisch räuchern und trocknen, damit er lange hält.",
+    "idee": "Mitsch"
+   },
+   {
+    "id": "eisfischen",
+    "z": "nah",
+    "a": 0,
+    "t": "Eisfischen im Winter",
+    "s": "idee",
+    "b": [
+     "fischplatz"
+    ],
+    "info": "Auch im Winter Fische fangen – durch ein Loch im Eis.",
+    "idee": "rayuulcreep7"
+   },
+   {
+    "id": "pflug",
+    "z": "nah",
+    "a": 1,
+    "t": "Hakenpflug mit Ochsen",
+    "s": "zu",
+    "b": [
+     "gehege"
+    ],
+    "info": "Ochsen ziehen einen einfachen Pflug aus Holz."
+   },
+   {
+    "id": "sichel",
+    "z": "nah",
+    "a": 3,
+    "t": "Eiserne Sichel",
+    "s": "zu",
+    "b": [
+     "eisen"
+    ]
+   },
+   {
+    "id": "gutshof",
+    "z": "nah",
+    "a": 4,
+    "t": "Römischer Gutshof",
+    "s": "zu",
+    "b": [
+     "pflug",
+     "roemerstr"
+    ]
+   },
+   {
+    "id": "dreifeld",
+    "z": "nah",
+    "a": 5,
+    "t": "Dreifelderwirtschaft",
+    "s": "zu",
+    "b": [
+     "gutshof"
+    ]
+   },
+   {
+    "id": "kartoffel",
+    "z": "nah",
+    "a": 8,
+    "t": "Kartoffelanbau",
+    "s": "zu",
+    "b": [
+     "dreifeld",
+     "hafen"
+    ]
+   },
+   {
+    "id": "traktor",
+    "z": "nah",
+    "a": 10,
+    "t": "Traktor",
+    "s": "zu",
+    "b": [
+     "kartoffel",
+     "kraftwerk"
+    ]
+   },
+   {
+    "id": "turmfarm",
+    "z": "nah",
+    "a": 12,
+    "t": "Gewächstürme",
+    "s": "zu",
+    "b": [
+     "traktor",
+     "solar"
+    ]
+   },
+   {
+    "id": "lager",
+    "z": "sie",
+    "a": 0,
+    "t": "Zeltlager",
+    "s": "fertig",
+    "b": [],
+    "info": "Die ersten Zelte am neuen Ort."
+   },
+   {
+    "id": "haeuser",
+    "z": "sie",
+    "a": 0,
+    "t": "Familienhäuser",
+    "s": "fertig",
+    "b": [
+     "lager"
+    ],
+    "info": "Kleine Häuser aus Holz, Lehm und Schilf."
+   },
+   {
+    "id": "brunnen",
+    "z": "sie",
+    "a": 0,
+    "t": "Holzkastenbrunnen",
+    "s": "frei",
+    "b": [],
+    "info": "Ein Brunnen aus Holzbalken – solche gab es schon um 5100 v. Chr."
+   },
+   {
+    "id": "pfahlbau",
+    "z": "sie",
+    "a": 1,
+    "t": "Pfahlbausiedlung",
+    "s": "idee",
+    "b": [
+     "haeuser",
+     "holz"
+    ],
+    "info": "Häuser auf Pfählen am See – im Alpenvorland ab etwa 4300 v. Chr.",
+    "idee": "Mitsch"
+   },
+   {
+    "id": "hoehe",
+    "z": "sie",
+    "a": 2,
+    "t": "Befestigte Höhensiedlung",
+    "s": "zu",
+    "b": [
+     "haeuser"
+    ]
+   },
+   {
+    "id": "oppidum",
+    "z": "sie",
+    "a": 3,
+    "t": "Oppidum",
+    "s": "zu",
+    "b": [
+     "hoehe"
+    ]
+   },
+   {
+    "id": "kastell",
+    "z": "sie",
+    "a": 4,
+    "t": "Limeskastell",
+    "s": "zu",
+    "b": [
+     "oppidum",
+     "roemerstr"
+    ]
+   },
+   {
+    "id": "burg",
+    "z": "sie",
+    "a": 5,
+    "t": "Burg",
+    "s": "zu",
+    "b": [
+     "kastell"
+    ]
+   },
+   {
+    "id": "stadt",
+    "z": "sie",
+    "a": 5,
+    "t": "Markt & Stadtmauer",
+    "s": "zu",
+    "b": [
+     "kastell",
+     "markt"
+    ]
+   },
+   {
+    "id": "schloss",
+    "z": "sie",
+    "a": 7,
+    "t": "Barockschloss",
+    "s": "zu",
+    "b": [
+     "burg"
+    ]
+   },
+   {
+    "id": "arbeiter",
+    "z": "sie",
+    "a": 9,
+    "t": "Arbeitersiedlung",
+    "s": "zu",
+    "b": [
+     "stadt",
+     "fabrik"
+    ]
+   },
+   {
+    "id": "hochhaus",
+    "z": "sie",
+    "a": 10,
+    "t": "Hochhaus",
+    "s": "zu",
+    "b": [
+     "arbeiter",
+     "kraftwerk"
+    ]
+   },
+   {
+    "id": "orbital",
+    "z": "sie",
+    "a": 13,
+    "t": "Orbitalstation",
+    "s": "zu",
+    "b": [
+     "rakete"
+    ]
+   },
+   {
+    "id": "holz",
+    "z": "hand",
+    "a": 0,
+    "t": "Holzplatz",
+    "s": "laeuft",
+    "b": [],
+    "info": "Holz für Häuser und Feuer – Steinbeile am Waldrand.",
+    "wahl": "A"
+   },
+   {
+    "id": "weben",
+    "z": "hand",
+    "a": 0,
+    "t": "Webhütte",
+    "s": "laeuft",
+    "b": [],
+    "info": "Warme Kleidung aus Flachs und Bast.",
+    "wahl": "B"
+   },
+   {
+    "id": "toepfer",
+    "z": "hand",
+    "a": 1,
+    "t": "Töpferplatz mit Brennofen",
+    "s": "zu",
+    "b": [
+     "feuer"
+    ],
+    "info": "Ton wird im Ofen gebrannt – heißer als im offenen Feuer."
+   },
+   {
+    "id": "bronzeg",
+    "z": "hand",
+    "a": 2,
+    "t": "Bronzegießerei",
+    "s": "zu",
+    "b": [
+     "kupfer",
+     "zinn"
+    ]
+   },
+   {
+    "id": "schmiede",
+    "z": "hand",
+    "a": 3,
+    "t": "Schmiede",
+    "s": "idee",
+    "b": [
+     "eisen"
+    ],
+    "info": "Vorgemerkt für die Zeit, in der es Eisen gibt.",
+    "idee": "georgiosvasilakis87"
+   },
+   {
+    "id": "viertel",
+    "z": "hand",
+    "a": 5,
+    "t": "Handwerkerviertel",
+    "s": "zu",
+    "b": [
+     "schmiede",
+     "stadt"
+    ]
+   },
+   {
+    "id": "manufaktur",
+    "z": "hand",
+    "a": 8,
+    "t": "Porzellanmanufaktur",
+    "s": "zu",
+    "b": [
+     "viertel"
+    ]
+   },
+   {
+    "id": "fabrik",
+    "z": "hand",
+    "a": 9,
+    "t": "Fabrik",
+    "s": "zu",
+    "b": [
+     "manufaktur",
+     "dampf"
+    ]
+   },
+   {
+    "id": "roboter",
+    "z": "hand",
+    "a": 11,
+    "t": "Automatische Fabrik",
+    "s": "zu",
+    "b": [
+     "fabrik",
+     "rechen"
+    ]
+   },
+   {
+    "id": "feuer",
+    "z": "roh",
+    "a": 0,
+    "t": "Lagerfeuer",
+    "s": "fertig",
+    "b": [],
+    "info": "Wärme, Licht und Essen – alles beginnt am Feuer."
+   },
+   {
+    "id": "feuerstein",
+    "z": "roh",
+    "a": 0,
+    "t": "Feuersteinbergwerk",
+    "s": "frei",
+    "b": [],
+    "info": "Feuerstein aus der Tiefe – wie in Arnhofen in Bayern."
+   },
+   {
+    "id": "kupfer",
+    "z": "roh",
+    "a": 1,
+    "t": "Kupferschmelzplatz",
+    "s": "zu",
+    "b": [
+     "toepfer",
+     "alpen"
+    ],
+    "info": "Die ersten Beile und Schmuckstücke aus Metall."
+   },
+   {
+    "id": "eisen",
+    "z": "roh",
+    "a": 3,
+    "t": "Eisenerz & Rennofen",
+    "s": "zu",
+    "b": [
+     "bronzeg"
+    ]
+   },
+   {
+    "id": "muehle",
+    "z": "roh",
+    "a": 5,
+    "t": "Wassermühle",
+    "s": "zu",
+    "b": [
+     "dreifeld",
+     "viertel"
+    ]
+   },
+   {
+    "id": "zeche",
+    "z": "roh",
+    "a": 9,
+    "t": "Zeche",
+    "s": "zu",
+    "b": [
+     "muehle"
+    ]
+   },
+   {
+    "id": "dampf",
+    "z": "roh",
+    "a": 9,
+    "t": "Dampfmaschine",
+    "s": "zu",
+    "b": [
+     "zeche",
+     "akademie"
+    ]
+   },
+   {
+    "id": "kraftwerk",
+    "z": "roh",
+    "a": 10,
+    "t": "Kraftwerk",
+    "s": "zu",
+    "b": [
+     "dampf"
+    ]
+   },
+   {
+    "id": "solar",
+    "z": "roh",
+    "a": 11,
+    "t": "Solarpark",
+    "s": "zu",
+    "b": [
+     "kraftwerk",
+     "rechen"
+    ]
+   },
+   {
+    "id": "fusion",
+    "z": "roh",
+    "a": 12,
+    "t": "Fusionsreaktor",
+    "s": "zu",
+    "b": [
+     "solar",
+     "kuppel"
+    ]
+   },
+   {
+    "id": "pfade",
+    "z": "weg",
+    "a": 0,
+    "t": "Trampelpfade",
+    "s": "fertig",
+    "b": [],
+    "info": "Die ersten Wege zwischen Lager, Wald und Wasser."
+   },
+   {
+    "id": "alpen",
+    "z": "weg",
+    "a": 1,
+    "t": "Händler aus den Bergen",
+    "s": "zu",
+    "b": [
+     "pfade"
+    ],
+    "info": "Händler bringen grünes Gestein – Kupfererz. Auch Ötzi trug ein Kupferbeil."
+   },
+   {
+    "id": "rad",
+    "z": "weg",
+    "a": 1,
+    "t": "Rad & Wagen",
+    "s": "zu",
+    "b": [
+     "gehege"
+    ],
+    "info": "Die ältesten Räder Europas sind über 5000 Jahre alt."
+   },
+   {
+    "id": "zinn",
+    "z": "weg",
+    "a": 2,
+    "t": "Fernhandel mit Zinn",
+    "s": "zu",
+    "b": [
+     "alpen",
+     "rad"
+    ]
+   },
+   {
+    "id": "roemerstr",
+    "z": "weg",
+    "a": 4,
+    "t": "Römerstraße",
+    "s": "zu",
+    "b": [
+     "zinn"
+    ]
+   },
+   {
+    "id": "markt",
+    "z": "weg",
+    "a": 5,
+    "t": "Marktplatz",
+    "s": "zu",
+    "b": [
+     "roemerstr"
+    ]
+   },
+   {
+    "id": "hafen",
+    "z": "weg",
+    "a": 7,
+    "t": "Handelshafen",
+    "s": "zu",
+    "b": [
+     "markt"
+    ]
+   },
+   {
+    "id": "bahn",
+    "z": "weg",
+    "a": 9,
+    "t": "Bahnhof",
+    "s": "zu",
+    "b": [
+     "hafen",
+     "dampf"
+    ]
+   },
+   {
+    "id": "flug",
+    "z": "weg",
+    "a": 10,
+    "t": "Flughafen",
+    "s": "zu",
+    "b": [
+     "bahn",
+     "kraftwerk"
+    ]
+   },
+   {
+    "id": "magnet",
+    "z": "weg",
+    "a": 12,
+    "t": "Magnetbahn",
+    "s": "zu",
+    "b": [
+     "flug",
+     "fusion"
+    ]
+   },
+   {
+    "id": "rakete",
+    "z": "weg",
+    "a": 13,
+    "t": "Raketenstartplatz",
+    "s": "zu",
+    "b": [
+     "magnet",
+     "kuppel"
+    ]
+   },
+   {
+    "id": "ahnen",
+    "z": "wis",
+    "a": 0,
+    "t": "Ahnenplatz",
+    "s": "frei",
+    "b": [],
+    "info": "Ein Ort der Erinnerung an die, die vor uns da waren."
+   },
+   {
+    "id": "kraeuter",
+    "z": "wis",
+    "a": 0,
+    "t": "Kräutersammler*in",
+    "s": "idee",
+    "b": [],
+    "info": "Heilkräuter und Baumpilze – Ötzi hatte so etwas dabei.",
+    "idee": "Mitsch"
+   },
+   {
+    "id": "himmel",
+    "z": "wis",
+    "a": 2,
+    "t": "Himmelsbeobachtung",
+    "s": "zu",
+    "b": [
+     "ahnen"
+    ],
+    "info": "Sonne, Mond und Sterne zeigen, wann gesät wird."
+   },
+   {
+    "id": "schrift",
+    "z": "wis",
+    "a": 4,
+    "t": "Schrift & Zahlen",
+    "s": "zu",
+    "b": [
+     "roemerstr"
+    ]
+   },
+   {
+    "id": "kloster",
+    "z": "wis",
+    "a": 5,
+    "t": "Kloster",
+    "s": "zu",
+    "b": [
+     "schrift"
+    ]
+   },
+   {
+    "id": "druck",
+    "z": "wis",
+    "a": 6,
+    "t": "Druckerei",
+    "s": "zu",
+    "b": [
+     "kloster"
+    ]
+   },
+   {
+    "id": "sternwarte",
+    "z": "wis",
+    "a": 6,
+    "t": "Sternwarte",
+    "s": "zu",
+    "b": [
+     "himmel",
+     "druck"
+    ]
+   },
+   {
+    "id": "akademie",
+    "z": "wis",
+    "a": 8,
+    "t": "Akademie der Wissenschaften",
+    "s": "zu",
+    "b": [
+     "druck",
+     "sternwarte"
+    ]
+   },
+   {
+    "id": "funk",
+    "z": "wis",
+    "a": 10,
+    "t": "Funkturm",
+    "s": "zu",
+    "b": [
+     "akademie",
+     "kraftwerk"
+    ]
+   },
+   {
+    "id": "rechen",
+    "z": "wis",
+    "a": 11,
+    "t": "Rechenzentrum",
+    "s": "zu",
+    "b": [
+     "funk"
+    ]
+   },
+   {
+    "id": "kuppel",
+    "z": "wis",
+    "a": 12,
+    "t": "Forschungskuppel",
+    "s": "zu",
+    "b": [
+     "rechen"
+    ]
+   },
+   {
+    "id": "berufe",
+    "z": "gem",
+    "a": 0,
+    "t": "Die ersten Berufe",
+    "s": "laeuft",
+    "b": [],
+    "info": "Arbeitsteilung: Wer sich im Video meldet, bekommt einen Beruf."
+   },
+   {
+    "id": "grossstein",
+    "z": "gem",
+    "a": 1,
+    "t": "Großsteingrab",
+    "s": "zu",
+    "b": [
+     "ahnen"
+    ],
+    "info": "Ein Grab aus riesigen Steinen – nur gemeinsam zu bauen."
+   },
+   {
+    "id": "huegelgrab",
+    "z": "gem",
+    "a": 2,
+    "t": "Hügelgrab",
+    "s": "zu",
+    "b": [
+     "grossstein"
+    ]
+   },
+   {
+    "id": "fuerst",
+    "z": "gem",
+    "a": 3,
+    "t": "Fürstensitz",
+    "s": "zu",
+    "b": [
+     "huegelgrab",
+     "oppidum"
+    ]
+   },
+   {
+    "id": "thermen",
+    "z": "gem",
+    "a": 4,
+    "t": "Thermen",
+    "s": "zu",
+    "b": [
+     "roemerstr"
+    ]
+   },
+   {
+    "id": "zuenfte",
+    "z": "gem",
+    "a": 5,
+    "t": "Zünfte",
+    "s": "zu",
+    "b": [
+     "viertel"
+    ]
+   },
+   {
+    "id": "rathaus",
+    "z": "gem",
+    "a": 6,
+    "t": "Rathaus",
+    "s": "zu",
+    "b": [
+     "stadt",
+     "zuenfte"
+    ]
+   },
+   {
+    "id": "schule",
+    "z": "gem",
+    "a": 7,
+    "t": "Dorfschule",
+    "s": "zu",
+    "b": [
+     "rathaus",
+     "druck"
+    ],
+    "info": "Unterricht für alle Kinder."
+   },
+   {
+    "id": "oper",
+    "z": "gem",
+    "a": 8,
+    "t": "Opernhaus",
+    "s": "zu",
+    "b": [
+     "schule"
+    ]
+   },
+   {
+    "id": "feuerwehr",
+    "z": "gem",
+    "a": 9,
+    "t": "Feuerwehrhaus",
+    "s": "zu",
+    "b": [
+     "oper",
+     "arbeiter"
+    ],
+    "info": "Freiwillige Feuerwehren – Nachbarn helfen Nachbarn."
+   },
+   {
+    "id": "stadion",
+    "z": "gem",
+    "a": 10,
+    "t": "Sportplatz & Stadion",
+    "s": "zu",
+    "b": [
+     "feuerwehr"
+    ],
+    "info": "Vereine und Sport für alle."
+   },
+   {
+    "id": "beteiligung",
+    "z": "gem",
+    "a": 11,
+    "t": "Digitale Bürgerbeteiligung",
+    "s": "zu",
+    "b": [
+     "stadion",
+     "rechen"
+    ],
+    "info": "Alle reden online mit – so wie ihr hier in den Kommentaren."
+   },
+   {
+    "id": "zukunftsforum",
+    "z": "gem",
+    "a": 12,
+    "t": "Zukunftsforum",
+    "s": "zu",
+    "b": [
+     "beteiligung"
+    ],
+    "info": "Ein Ort, an dem die ganze Welt gemeinsam plant."
+   },
+   {
+    "id": "siedler",
+    "z": "gem",
+    "a": 13,
+    "t": "Siedlergemeinschaft im All",
+    "s": "zu",
+    "b": [
+     "zukunftsforum",
+     "orbital"
+    ],
+    "info": "Die erste Gemeinschaft fern der Erde."
+   }
+  ]
+ },
+ "steine": {
+  "gem": "bilder/zweige/gem.png",
+  "hand": "bilder/zweige/hand.png",
+  "nah": "bilder/zweige/nah.png",
+  "roh": "bilder/zweige/roh.png",
+  "sie": "bilder/zweige/sie.png",
+  "weg": "bilder/zweige/weg.png",
+  "wis": "bilder/zweige/wis.png"
  },
  "zeitalterBild": "bilder/zeitalter_01.jpg",
  "ui": {

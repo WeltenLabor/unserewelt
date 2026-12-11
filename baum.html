@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeltenLabor – Unser Weg durch die Zeit</title>
+<style>
+  :root { --tinte:#3a2a18; --perg:#f1e4c6; --perg2:#e3cfa3; --gold:#d9a521; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia, 'Times New Roman', serif; color:var(--tinte); min-height:100vh;
+    background:repeating-linear-gradient(90deg,#4a3423 0 18px,#45301f 18px 37px,#503827 37px 52px); }
+  body.holz { background:var(--holz) center/cover fixed, #45301f; }
+  header { text-align:center; padding:16px 12px 4px; color:var(--perg); }
+  header a.zurueck { color:var(--perg2); font:14px system-ui,sans-serif; text-decoration:none; }
+  h1 { margin:6px 0 2px; font-size:26px; text-shadow:0 2px 3px #0008; }
+  .unter { margin:0; font-size:14px; opacity:.9; text-shadow:0 1px 2px #000a; }
+  .wahl { margin:12px auto 4px; max-width:560px; background:var(--perg); color:var(--tinte); text-align:left; border-radius:10px; padding:11px 14px; border:3px solid var(--gold); box-shadow:0 4px 12px #0007; }
+  .wahl b { display:block; font-size:15px; margin-bottom:5px; }
+  .opt { display:flex; gap:8px; align-items:center; margin:4px 0; font-size:14px; }
+  .bu { background:var(--tinte); color:var(--perg); border-radius:50%; width:24px; height:24px; display:grid; place-items:center; font-weight:bold; flex:none; }
+  .wahl a { display:inline-block; margin-top:7px; background:var(--tinte); color:var(--perg); padding:7px 12px; border-radius:6px; text-decoration:none; font:600 13px system-ui,sans-serif; }
+  .idee-tag { display:inline-block; background:#efe0f7; color:#5d2f80; border-radius:4px; padding:1px 5px; font:11px system-ui,sans-serif; margin-top:3px; }
+  .modus { display:flex; justify-content:center; gap:6px; padding:10px 10px 0; }
+  .modus button { border:0; border-radius:8px; padding:8px 14px; font:600 13px system-ui,sans-serif; background:#00000055; color:var(--perg); cursor:pointer; }
+  .modus button.an { background:var(--perg); color:var(--tinte); }
+  .offen-hinweis { max-width:560px; margin:0 auto; padding:0 14px 6px; text-align:center; color:var(--perg); font:12px system-ui,sans-serif; text-shadow:0 1px 2px #000; opacity:.9; }
+  img.stein { object-fit:contain; vertical-align:middle; filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+  .legende { display:flex; flex-wrap:wrap; gap:5px 12px; justify-content:center; color:var(--perg); font:12px system-ui,sans-serif; padding:8px 10px 4px; text-shadow:0 1px 2px #000; }
+  .chips { display:flex; gap:5px; overflow-x:auto; padding:6px 10px; scrollbar-width:none; }
+  .chips button { flex:none; border:0; border-radius:14px; padding:5px 10px; background:#00000055; color:var(--perg); font:12px system-ui,sans-serif; cursor:pointer; }
+  .chips button.jetzt { background:var(--gold); color:var(--tinte); font-weight:bold; }
+  .chips button.gewaehlt { outline:2px solid #fff; }
+  /* Zoom-Ansicht */
+  .nav { display:flex; align-items:center; justify-content:space-between; max-width:640px; margin:8px auto 0; padding:0 10px; color:var(--perg); text-shadow:0 1px 3px #000; }
+  .nav button { border:0; background:#00000055; color:var(--perg); width:40px; height:40px; border-radius:50%; font-size:20px; cursor:pointer; }
+  .nav button:disabled { opacity:.25; }
+  .nav .titel { text-align:center; }
+  .nav .titel b { font-size:21px; display:block; }
+  .nav .titel span { font:12px system-ui,sans-serif; opacity:.9; }
+  #fokus { max-width:640px; margin:8px auto 16px; padding:0 10px; display:flex; flex-direction:column; gap:10px; }
+  .fz { background:var(--perg); border-radius:12px; overflow:hidden; box-shadow:0 3px 10px #0006; }
+  .fz-kopf { background:var(--c); color:#fff; font:600 13px system-ui,sans-serif; padding:5px 10px; display:flex; align-items:center; gap:7px; }
+  .fz-reihe { display:flex; align-items:center; gap:8px; padding:10px; background-image:linear-gradient(var(--spur),var(--spur)); background-size:100% 5px; background-position:center; background-repeat:no-repeat; }
+  .mini { flex:none; max-width:86px; background:#fffaf0; border:2px solid var(--c); border-radius:10px; padding:4px 6px; font:10.5px system-ui,sans-serif; line-height:1.2; color:#6d604c; cursor:pointer; }
+  .mini small { display:block; opacity:.75; }
+  .mitte { flex:1; display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .mitte .k { font-size:14px; padding:8px 10px; }
+  .mitte .k .z { font-size:12px; }
+  .leer-hier { flex:1; text-align:center; font:12px system-ui,sans-serif; color:#8a7b62; background:#fffaf0cc; border-radius:8px; padding:6px; }
+  /* Ganzer Baum */
+  .scroll { overflow-x:auto; margin:4px 8px 14px; border-radius:12px; box-shadow:0 6px 20px #000a; }
+  .karte-feld { position:relative; display:grid; grid-template-columns:52px repeat(var(--n),128px); width:max-content;
+    background: radial-gradient(ellipse at 20% 30%, #0000 55%, #a77b4022 75%), radial-gradient(circle at 70% 80%, #b8894a26, #0000 40%),
+      repeating-radial-gradient(circle at 40% 60%, #0000 0 38px, #8a6a3a14 39px 40px), var(--perg); }
+  .kopf { position:sticky; top:0; z-index:3; padding:7px 4px; text-align:center; font-weight:bold; font-size:13px; background:#e9d8b0; border-bottom:2px solid #a88a5c; }
+  .kopf small { display:block; font:10px system-ui,sans-serif; font-weight:normal; opacity:.75; }
+  .kopf.jetzt { background:var(--gold); }
+  .ecke { position:sticky; left:0; z-index:5; background:#e9d8b0; border-bottom:2px solid #a88a5c; }
+  .zweig { position:sticky; left:0; z-index:4; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#fff; font:10px system-ui,sans-serif; text-align:center; padding:4px 2px; line-height:1.1; box-shadow:2px 0 5px #0004; }
+  .zweig i { font-style:normal; font-size:20px; }
+  .zelle { background-image:linear-gradient(var(--spur),var(--spur)); background-size:100% 5px; background-position:center; background-repeat:no-repeat; padding:7px 6px; display:flex; flex-direction:column; gap:7px; justify-content:center; border-bottom:1px dashed #a88a5c55; min-height:64px; }
+  .zelle.ger { background-color:#8a6a3a0d; }
+  .zelle.jetzt { background-color:#d9a5211f; }
+  /* Karten */
+  .k { position:relative; z-index:2; background:#fffaf0; border-radius:12px; padding:5px 7px; font-size:11.5px; line-height:1.2; cursor:pointer; border:3px solid var(--c); box-shadow:0 2px 4px #0003; transition:opacity .2s, transform .2s; }
+  .k .t { font-weight:bold; }
+  .k .z { font:10.5px system-ui,sans-serif; margin-top:3px; opacity:.85; }
+  .k.fertig { background:#eaf3df; }
+  .k.frei { border-style:dashed; }
+  .k.laeuft { box-shadow:0 0 0 3px #d9a521aa, 0 2px 4px #0003; }
+  .k.idee { border-style:dotted; background:#f6effa; }
+  .k.zu { background:#ece3cf; color:#7a6d58; border-color:color-mix(in srgb, var(--c) 45%, #b5a88f); }
+  .k.dim { opacity:.25; }
+  .k.sel { transform:scale(1.05); z-index:3; }
+  .need { display:flex; gap:3px; align-items:center; margin-top:4px; font:10px system-ui,sans-serif; opacity:.9; }
+  .need b { width:17px; height:17px; border-radius:50%; display:grid; place-items:center; font-size:10px; color:#fff; }
+  .need b.ok { outline:2px solid #4f7a3a; }
+  .sterne { color:var(--gold); letter-spacing:1px; font-size:12px; }
+  svg.linien { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:visible; }
+  svg.linien path { fill:none; stroke-width:3; stroke-dasharray:6 4; }
+  #detail { position:fixed; left:50%; bottom:12px; transform:translateX(-50%); width:min(94vw,460px); background:#fffaf0; border-radius:12px; padding:13px 15px; box-shadow:0 8px 30px #000a; border:3px solid var(--c,#5a3f2a); display:none; z-index:10; font-size:14px; max-height:60vh; overflow:auto; }
+  #detail h3 { margin:0 0 3px; padding-right:24px; }
+  #detail .x { position:absolute; right:10px; top:5px; border:0; background:none; font-size:22px; cursor:pointer; }
+  #detail ul { margin:4px 0 8px; padding-left:18px; }
+  #detail .meta { font:12px system-ui,sans-serif; opacity:.8; }
+  .box { max-width:600px; margin:4px auto 16px; background:var(--perg); border-radius:10px; padding:12px 14px; font-size:14px; box-shadow:0 4px 12px #0007; }
+  .box h2 { font-size:17px; margin:0 0 6px; }
+  .box li { margin:3px 0; }
+  .hinweis { text-align:center; color:var(--perg2); font:12px system-ui,sans-serif; padding:0 14px 20px; text-shadow:0 1px 2px #000; }
+</style>
+</head>
+<body>
+<header>
+  <a class="zurueck" href="index.html">← zurück zum Dorf</a>
+  <h1>Unser Weg durch die Zeit</h1>
+  <p class="unter">Vom Lagerfeuer bis zu den Sternen – ihr bestimmt den Weg.</p>
+  <div class="wahl" id="wahl" hidden></div>
+</header>
+<div class="modus"><button id="m-fokus" class="an">🔍 Zeitalter</button><button id="m-baum">🗺️ Ganzer Baum</button></div>
+<div class="legende" id="legende"></div>
+<p class="offen-hinweis">⏳ <b>noch offen</b> = noch nicht gebaut. Pro Folge bauen wir ein Gebäude – was offen ist, kann in einer späteren Abstimmung wieder drankommen.</p>
+<div class="chips" id="chips"></div>
+<div class="nav" id="nav"><button id="zurueck" aria-label="Zeitalter zurück">‹</button><div class="titel" id="ntitel"></div><button id="vor" aria-label="Zeitalter vor">›</button></div>
+<div id="fokus"></div>
+<div class="scroll" id="scroll" style="display:none"><div class="karte-feld" id="feld"><svg class="linien" id="linien"></svg></div></div>
+<div class="box">
+  <h2>💡 Eure Ideen im Baum</h2>
+  <ul id="ideen"></ul>
+  <p style="margin:6px 0 0;font-size:13px">Deine Idee fehlt? Schreib sie unters neueste Video. Wir prüfen, ob sie in die Zeit und zu unserem Dorf passt, und tragen sie mit deinem Namen ein.</p>
+</div>
+<p class="hinweis">Ab dem nächsten Zeitalter ist der Baum ein Ausblick – er kann sich noch ändern und wächst mit euren Ideen.</p>
+<div id="detail"><button class="x" aria-label="Schließen">×</button><div id="dinhalt"></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const STATUS = { fertig:'✅ geschafft', laeuft:'🗳️ läuft gerade', frei:'⏳ noch offen', idee:'💡 vorgemerkt', zu:'🔒 noch gesperrt' };
+const SYM = (zid, px) => D.steine?.[zid] ? `<img class="stein" src="${D.steine[zid]}" alt="" style="width:${px}px;height:${px}px">` : ZWEIGE[zid].i;
+let D, B, ZEIT, ZWEIGE, JETZT, K = {}, el = {}, aktiv = null, modus = 'fokus', alter = 0;
+
+(async () => {
+  D = await (await fetch('data.json', { cache: 'no-store' })).json();
+  B = D.baum; ZEIT = B.zeit; ZWEIGE = B.zweige; JETZT = B.jetzt; alter = JETZT;
+  if (D.hintergrund) { document.body.style.setProperty('--holz', `url('${D.hintergrund}')`); document.body.classList.add('holz'); }
+  for (const k of B.knoten) K[k.id] = k;
+  for (const k of B.knoten) k.erm = B.knoten.filter(o => o.b.includes(k.id)).map(o => o.id);
+  // Abstimmung (ohne Namen – Anerkennung steht in der Chronik)
+  if (D.abstimmung) {
+    $('wahl').innerHTML = `<b>🗳️ Gerade zur Wahl: ${esc(D.abstimmung.question)}</b>` +
+      D.abstimmung.options.map(o => `<div class="opt"><span class="bu">${esc(o.key)}</span>${esc(o.label)}</div>`).join('') +
+      (D.tiktok ? `<a href="${esc(D.tiktok)}" target="_blank" rel="noopener">Im neuesten Video abstimmen →</a>` : '');
+    $('wahl').hidden = false;
+  }
+  $('legende').innerHTML = Object.values(STATUS).map(t => `<span>${t}</span>`).join('');
+  ZEIT.forEach(([n], a) => { const b = document.createElement('button'); b.textContent = n; if (a === JETZT) b.className = 'jetzt';
+    b.onclick = () => modus === 'baum' ? springe(a) : zeigeAlter(a); $('chips').append(b); });
+  baueRaster();
+  $('ideen').innerHTML = B.knoten.filter(k => k.idee).map(k => `<li><b>${esc(k.idee)}</b>: ${esc(k.t)} – ${esc(ZEIT[k.a][0])}, ${STATUS[k.s]}</li>`).join('') || '<li>Noch keine – schreib uns deine!</li>';
+  $('zurueck').onclick = () => zeigeAlter(alter - 1); $('vor').onclick = () => zeigeAlter(alter + 1);
+  $('m-fokus').onclick = () => setzeModus('fokus'); $('m-baum').onclick = () => setzeModus('baum');
+  document.querySelector('#detail .x').onclick = () => waehle(null);
+  document.addEventListener('click', e => { if (!e.target.closest('#detail') && !e.target.closest('.k')) waehle(null); });
+  addEventListener('resize', linien);
+  zeigeAlter(JETZT);
+})();
+
+function karte(k) {
+  const z = ZWEIGE[k.z], d = document.createElement('div');
+  d.className = 'k ' + k.s; d.style.setProperty('--c', z.c);
+  let h = `<div class="t">${esc(k.t)}</div>`;
+  if (k.s === 'fertig' && k.st != null) h += `<div class="sterne">${'★'.repeat(k.st)}${'☆'.repeat(3 - k.st)}</div>`;
+  if (k.leute) h += `<div class="z">👥 ${k.leute}</div>`;
+  if (k.s !== 'fertig') h += `<div class="z">${k.wahl ? '🗳️ zur Wahl · ' + esc(k.wahl) : STATUS[k.s]}</div>`;
+  const fremd = k.b.filter(v => K[v].z !== k.z);
+  if (fremd.length) h += `<div class="need">braucht ${fremd.map(v => `<b class="${K[v].s === 'fertig' ? 'ok' : ''}" style="background:${ZWEIGE[K[v].z].c}" title="${esc(K[v].t)}">${SYM(K[v].z, 15)}</b>`).join('')}</div>`;
+  if (k.idee) h += `<span class="idee-tag">💡 ${esc(k.idee)}</span>`;
+  d.innerHTML = h; d.onclick = e => { e.stopPropagation(); waehle(k.id); };
+  return d;
+}
+function baueRaster() {
+  const feld = $('feld'); feld.style.setProperty('--n', ZEIT.length);
+  const add = (cls, html, st) => { const d = document.createElement('div'); d.className = cls; if (html) d.innerHTML = html; if (st) d.style.cssText = st; feld.append(d); return d; };
+  add('ecke');
+  ZEIT.forEach(([n, j], a) => add('kopf' + (a === JETZT ? ' jetzt' : ''), `${esc(n)}<small>${esc(j)}${a === JETZT ? ' · jetzt' : ''}</small>`).id = 'kopf' + a);
+  for (const [zid, z] of Object.entries(ZWEIGE)) {
+    add('zweig', `<i>${SYM(zid, 30)}</i>${esc(z.k)}`, `background:${z.c}`).title = z.n;
+    for (let a = 0; a < ZEIT.length; a++) {
+      const c = add('zelle' + (a === JETZT ? ' jetzt' : a % 2 ? ' ger' : '')); c.style.setProperty('--spur', z.c + '88');
+      for (const k of B.knoten.filter(k => k.z === zid && k.a === a)) { const d = karte(k); c.append(d); el[k.id] = d; }
+    }
+  }
+}
+function linien() {
+  const svg = $('linien'), feld = $('feld');
+  if (!aktiv || modus !== 'baum') { svg.innerHTML = ''; return; }
+  const r0 = feld.getBoundingClientRect(); let h = '';
+  svg.setAttribute('width', feld.scrollWidth); svg.setAttribute('height', feld.scrollHeight);
+  for (const k of B.knoten) for (const v of k.b) {
+    if (k.id !== aktiv && v !== aktiv) continue;
+    const a = el[v].getBoundingClientRect(), b = el[k.id].getBoundingClientRect();
+    const x1 = a.right - r0.left, y1 = a.top + a.height / 2 - r0.top, x2 = b.left - r0.left, y2 = b.top + b.height / 2 - r0.top, dx = Math.max(30, (x2 - x1) / 2);
+    h += `<path stroke="${ZWEIGE[K[v].z].c}" d="M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}"/>`;
+  }
+  svg.innerHTML = h;
+}
+function waehle(id) {
+  aktiv = id; const det = $('detail');
+  if (!id) { det.style.display = 'none'; for (const d of Object.values(el)) d.classList.remove('dim', 'sel'); linien(); return; }
+  const k = K[id], z = ZWEIGE[k.z];
+  const liste = ids => ids.map(i => `<li>${K[i].s === 'fertig' ? '✅' : '⬜'} ${esc(K[i].t)} <span class="meta">(${esc(ZWEIGE[K[i].z].n)})</span></li>`).join('');
+  let h = `<h3>${SYM(k.z, 26)} ${esc(k.t)}</h3><div class="meta">${esc(z.n)} · ${esc(ZEIT[k.a][0])} · ${k.wahl ? '🗳️ zur Wahl (' + esc(k.wahl) + ')' : STATUS[k.s]}</div>`;
+  if (k.info) h += `<p>${esc(k.info)}</p>`;
+  if (k.leute) h += `<p>👥 ${k.leute} Bewohner arbeiten hier.</p>`;
+  if (k.b.length) h += `<b>Braucht:</b><ul>${liste(k.b)}</ul>`;
+  if (k.erm.length) h += `<b>Ermöglicht später:</b><ul>${liste(k.erm)}</ul>`;
+  if (k.idee) h += `<p>💡 Diese Idee stammt von <b>${esc(k.idee)}</b> aus den Kommentaren.</p>`;
+  $('dinhalt').innerHTML = h; det.style.setProperty('--c', z.c); det.style.display = 'block';
+  const nah = new Set([id, ...k.b, ...k.erm]);
+  for (const [i, d] of Object.entries(el)) { d.classList.toggle('dim', !nah.has(i)); d.classList.toggle('sel', i === id); }
+  linien();
+}
+function springe(a) { const s = $('scroll'); s.scrollTo({ left: Math.max(0, $('kopf' + a).offsetLeft - 52 - 20), behavior:'smooth' }); }
+function mini(k, pfeil) {
+  const d = document.createElement('div'); d.className = 'mini';
+  d.innerHTML = (pfeil === 'l' ? '← ' : '') + esc(k.t) + (pfeil === 'r' ? ' →' : '') + '<small>' + esc(ZEIT[k.a][0]) + '</small>';
+  d.onclick = e => { e.stopPropagation(); zeigeAlter(k.a); };
+  return d;
+}
+function zeigeAlter(a) {
+  alter = a; const fokus = $('fokus'); fokus.innerHTML = '';
+  $('ntitel').innerHTML = `<b>${esc(ZEIT[a][0])}</b><span>${esc(ZEIT[a][1])}${a === JETZT ? ' · hier sind wir gerade' : a < JETZT ? ' · schon erlebt' : ' · liegt noch vor uns'}</span>`;
+  $('zurueck').disabled = a === 0; $('vor').disabled = a === ZEIT.length - 1;
+  [...$('chips').children].forEach((b, i) => b.classList.toggle('gewaehlt', i === a));
+  for (const [zid, z] of Object.entries(ZWEIGE)) {
+    const alle = B.knoten.filter(k => k.z === zid);
+    const hier = alle.filter(k => k.a === a), vorher = alle.filter(k => k.a < a).pop(), danach = alle.find(k => k.a > a);
+    const box = document.createElement('div'); box.className = 'fz'; box.style.setProperty('--c', z.c);
+    box.innerHTML = `<div class="fz-kopf">${SYM(zid, 26)} ${esc(z.n)}</div>`;
+    const r = document.createElement('div'); r.className = 'fz-reihe'; r.style.setProperty('--spur', z.c + '66');
+    if (vorher) r.append(mini(vorher, 'l'));
+    const m = document.createElement('div'); m.className = 'mitte';
+    if (hier.length) for (const k of hier) {
+      const d = karte(k); d.querySelector('.need')?.remove();
+      if (k.b.length) d.insertAdjacentHTML('beforeend', '<div class="z">braucht: ' + k.b.map(v => (K[v].s === 'fertig' ? '✅ ' : '⬜ ') + esc(K[v].t)).join(' · ') + '</div>');
+      m.append(d);
+    } else m.innerHTML = '<div class="leer-hier">In diesem Zeitalter noch nichts geplant</div>';
+    r.append(m); if (danach) r.append(mini(danach, 'r'));
+    box.append(r); fokus.append(box);
+  }
+}
+function setzeModus(m) {
+  modus = m; waehle(null);
+  $('m-fokus').classList.toggle('an', m === 'fokus'); $('m-baum').classList.toggle('an', m === 'baum');
+  $('fokus').style.display = $('nav').style.display = m === 'fokus' ? '' : 'none';
+  $('scroll').style.display = m === 'baum' ? '' : 'none';
+  if (m === 'baum') springe(alter); else zeigeAlter(alter);
+}
+</script>
+</body>
+</html>
